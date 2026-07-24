@@ -120,7 +120,6 @@ Runtime packages (see `pubspec.yaml`):
 | `http` | ^1.2.2 | Live PIN-code lookups against the India Post API |
 | `url_launcher` | ^6.3.1 | Opens the chosen store's website (external-browser fallback) |
 | `webview_flutter` | ^4.10.0 | Hidden per-store sessions + in-app checkout tab (Android/iOS) |
-| `cupertino_icons` | ^1.0.8 | iOS-style icons (Flutter default) |
 
 Dev packages: `flutter_test`, `flutter_lints` ^6.0.0, and
 `integration_test`/`flutter_driver` (screenshot walkthrough).

@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../blocs/profile_bloc.dart';
 import '../../../blocs/savings_bloc.dart';
+import '../../../blocs/theme_mode_cubit.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency.dart';
 import '../../../data/models/savings_record.dart';
@@ -27,7 +28,44 @@ class DashboardScreen extends StatelessWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Your Savings Story')),
+      appBar: AppBar(
+        title: const Text('Your Savings Story'),
+        actions: [
+          BlocBuilder<ThemeModeCubit, ThemeMode>(
+            builder: (context, mode) {
+              // While the stored preference is still `system`, mirror the
+              // switch against whatever brightness the OS is handing us, so
+              // the first flip always toggles away from the current look.
+              final isDark = switch (mode) {
+                ThemeMode.dark => true,
+                ThemeMode.light => false,
+                ThemeMode.system =>
+                  MediaQuery.platformBrightnessOf(context) == Brightness.dark,
+              };
+              return Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Tooltip(
+                  message: isDark
+                      ? 'Dark theme · tap for light'
+                      : 'Light theme · tap for dark',
+                  child: Switch(
+                    value: isDark,
+                    onChanged: (value) =>
+                        context.read<ThemeModeCubit>().setDark(value),
+                    thumbIcon: WidgetStateProperty.resolveWith(
+                      (states) => Icon(
+                        states.contains(WidgetState.selected)
+                            ? Icons.dark_mode_outlined
+                            : Icons.light_mode_outlined,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
       body: BlocBuilder<SavingsBloc, List<SavingsRecord>>(
         builder: (context, records) {
           final total = records.fold(0.0, (sum, r) => sum + r.amountSaved);

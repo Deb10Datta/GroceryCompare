@@ -7,6 +7,7 @@ import 'blocs/cart_bloc.dart';
 import 'blocs/category_filter_cubit.dart';
 import 'blocs/profile_bloc.dart';
 import 'blocs/savings_bloc.dart';
+import 'blocs/theme_mode_cubit.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'data/repositories/catalog_repository.dart';
@@ -68,18 +69,21 @@ class _CompareGroceryAppState extends State<CompareGroceryApp> {
           BlocProvider<BookmarkBloc>(create: (_) => BookmarkBloc()),
           BlocProvider<SavingsBloc>(create: (_) => SavingsBloc()),
           BlocProvider<CategoryFilterCubit>(create: (_) => CategoryFilterCubit()),
+          BlocProvider<ThemeModeCubit>(create: (_) => ThemeModeCubit()),
         ],
         child: BlocListener<CartBloc, Map<String, int>>(
           // Every cart change is mirrored into the hidden store sessions,
           // so each live platform tab keeps pace with the user's basket.
           listener: (context, cart) => _sessionManager.syncCart(cart),
-          child: MaterialApp.router(
-            title: 'Compare Grocery',
-            debugShowCheckedModeBanner: false,
-            theme: buildAppTheme(),
-            darkTheme: buildAppDarkTheme(),
-            themeMode: ThemeMode.system,
-            routerConfig: _router,
+          child: BlocBuilder<ThemeModeCubit, ThemeMode>(
+            builder: (context, themeMode) => MaterialApp.router(
+              title: 'Compare Grocery',
+              debugShowCheckedModeBanner: false,
+              theme: buildAppTheme(),
+              darkTheme: buildAppDarkTheme(),
+              themeMode: themeMode,
+              routerConfig: _router,
+            ),
           ),
         ),
       ),
