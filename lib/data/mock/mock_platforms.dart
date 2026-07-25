@@ -43,4 +43,30 @@ const List<GroceryPlatform> mockPlatforms = [
     websiteUrl: 'https://www.jiomart.com',
     searchUrlTemplate: 'https://www.jiomart.com/search/{query}',
   ),
+  GroceryPlatform(
+    id: 'amazonfresh',
+    name: 'Amazon Fresh',
+    badgeLabel: 'AF',
+    color: Color(0xFF2D8C3C),
+    websiteUrl: 'https://www.amazon.in/fresh',
+    // `i=nowstore` scopes the search to Amazon's quick-commerce storefront.
+    // Unlike the other templates here this one is unverified — Amazon blocks
+    // automated requests, so we couldn't confirm the department alias. If it
+    // ever stops matching, Amazon falls back to an all-departments search
+    // for the same term rather than erroring, so the handoff still works.
+    searchUrlTemplate: 'https://www.amazon.in/s?k={query}&i=nowstore',
+  ),
+  GroceryPlatform(
+    id: 'flipkartminutes',
+    name: 'Flipkart Minutes',
+    badgeLabel: 'FM',
+    color: Color(0xFF2874F0),
+    // Minutes has no distinct storefront URL that reliably resolves, so the
+    // handoff lands on Flipkart proper; the per-item search links below are
+    // what actually scope to quick commerce.
+    websiteUrl: 'https://www.flipkart.com',
+    // `marketplace=HYPERLOCAL` is Flipkart's quick-commerce discriminator.
+    searchUrlTemplate:
+        'https://www.flipkart.com/search?q={query}&marketplace=HYPERLOCAL',
+  ),
 ];

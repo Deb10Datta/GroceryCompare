@@ -3,24 +3,126 @@
 // so availability is resolved from the locality/city (either typed by the
 // user or resolved live from their PIN code via the India Post API) and,
 // as an offline fallback, from the PIN code's leading digits.
+// Amazon Fresh has the broader footprint of the two newest entries (live in
+// India since ~2020); Flipkart Minutes only launched in late 2024 and is
+// still filling in the smaller metros, so it's absent from those below.
 const Map<String, List<String>> _cityPlatformIds = {
-  'bengaluru': ['blinkit', 'zepto', 'instamart', 'bigbasket', 'jiomart'],
-  'bangalore': ['blinkit', 'zepto', 'instamart', 'bigbasket', 'jiomart'],
-  'mumbai': ['blinkit', 'zepto', 'instamart', 'bigbasket', 'jiomart'],
-  'thane': ['blinkit', 'zepto', 'instamart', 'bigbasket', 'jiomart'],
-  'delhi': ['blinkit', 'zepto', 'instamart', 'bigbasket', 'jiomart'],
-  'noida': ['blinkit', 'zepto', 'instamart', 'bigbasket', 'jiomart'],
-  'ghaziabad': ['blinkit', 'zepto', 'instamart', 'bigbasket', 'jiomart'],
-  'gurugram': ['blinkit', 'zepto', 'instamart', 'bigbasket', 'jiomart'],
-  'gurgaon': ['blinkit', 'zepto', 'instamart', 'bigbasket', 'jiomart'],
-  'faridabad': ['blinkit', 'zepto', 'bigbasket', 'jiomart'],
-  'pune': ['blinkit', 'zepto', 'bigbasket', 'jiomart'],
-  'hyderabad': ['blinkit', 'instamart', 'bigbasket', 'jiomart'],
-  'chennai': ['instamart', 'bigbasket', 'jiomart'],
-  'kolkata': ['bigbasket', 'jiomart'],
-  'ahmedabad': ['blinkit', 'zepto', 'bigbasket', 'jiomart'],
-  'jaipur': ['blinkit', 'bigbasket', 'jiomart'],
-  'lucknow': ['blinkit', 'bigbasket', 'jiomart'],
+  'bengaluru': [
+    'blinkit',
+    'zepto',
+    'instamart',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'bangalore': [
+    'blinkit',
+    'zepto',
+    'instamart',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'mumbai': [
+    'blinkit',
+    'zepto',
+    'instamart',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'thane': [
+    'blinkit',
+    'zepto',
+    'instamart',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'delhi': [
+    'blinkit',
+    'zepto',
+    'instamart',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'noida': [
+    'blinkit',
+    'zepto',
+    'instamart',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'ghaziabad': [
+    'blinkit',
+    'zepto',
+    'instamart',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'gurugram': [
+    'blinkit',
+    'zepto',
+    'instamart',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'gurgaon': [
+    'blinkit',
+    'zepto',
+    'instamart',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'faridabad': ['blinkit', 'zepto', 'bigbasket', 'jiomart', 'amazonfresh'],
+  'pune': [
+    'blinkit',
+    'zepto',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'hyderabad': [
+    'blinkit',
+    'instamart',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'chennai': [
+    'instamart',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'kolkata': ['bigbasket', 'jiomart', 'amazonfresh', 'flipkartminutes'],
+  'ahmedabad': [
+    'blinkit',
+    'zepto',
+    'bigbasket',
+    'jiomart',
+    'amazonfresh',
+    'flipkartminutes',
+  ],
+  'jaipur': ['blinkit', 'bigbasket', 'jiomart', 'amazonfresh'],
+  'lucknow': ['blinkit', 'bigbasket', 'jiomart', 'amazonfresh'],
 };
 
 // PIN-code prefixes for the metros above, used when the live pincode
@@ -79,7 +181,10 @@ String? cityForPincode(String pincode) {
 /// Serviceability for a user we know both a PIN code and a free-text
 /// location for. The PIN code (precise) wins when it maps to a known
 /// metro; otherwise the typed locality decides.
-List<String> platformIdsServing({required String pincode, required String location}) {
+List<String> platformIdsServing({
+  required String pincode,
+  required String location,
+}) {
   if (pincode.length == 6 && cityForPincode(pincode) != null) {
     return platformIdsForPincode(pincode);
   }

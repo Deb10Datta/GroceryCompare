@@ -6,7 +6,12 @@ void main() {
   group('pincode serviceability', () {
     test('metro PIN codes resolve to their city platforms', () {
       expect(cityForPincode('560034'), 'bengaluru');
-      expect(platformIdsForPincode('560034').length, 5);
+      // A recognised metro earns a fuller roster than the conservative
+      // default we fall back to for areas we have no mapping for.
+      expect(
+        platformIdsForPincode('560034').length,
+        greaterThan(platformIdsForPincode('999999').length),
+      );
       expect(cityForPincode('110001'), 'delhi');
       expect(cityForPincode('700001'), 'kolkata');
     });
@@ -50,8 +55,20 @@ void main() {
   });
 
   test('recognized metros resolve to their configured platforms', () {
-    expect(platformIdsAvailableFor('Koramangala, Bengaluru'), contains('blinkit'));
-    expect(platformIdsAvailableFor('Koramangala, Bengaluru').length, 5);
+    // Bengaluru is our fullest-coverage metro — every simulated store
+    // delivers there, so it doubles as a check that none get dropped.
+    expect(
+      platformIdsAvailableFor('Koramangala, Bengaluru'),
+      containsAll([
+        'blinkit',
+        'zepto',
+        'instamart',
+        'bigbasket',
+        'jiomart',
+        'amazonfresh',
+        'flipkartminutes',
+      ]),
+    );
   });
 
   test('matching is case-insensitive', () {

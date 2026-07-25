@@ -45,5 +45,21 @@ List<Coupon> buildMockCoupons() {
       minBasketValue: 199,
       expiresAt: now.add(const Duration(days: 2)),
     ),
+    Coupon(
+      platformId: 'amazonfresh',
+      code: 'FRESH18',
+      discountPercent: 18,
+      maxDiscountCap: 70,
+      minBasketValue: 299,
+      expiresAt: now.add(const Duration(hours: 10)),
+    ),
+    Coupon(
+      platformId: 'flipkartminutes',
+      code: 'MINUTES15',
+      discountPercent: 15,
+      maxDiscountCap: 55,
+      minBasketValue: 249,
+      expiresAt: now.add(const Duration(days: 1, hours: 12)),
+    ),
   ];
 }

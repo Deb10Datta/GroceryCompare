@@ -51,4 +51,32 @@ const List<PaymentOffer> mockPaymentOffers = [
     maxDiscountCap: 60,
     minBasketValue: 249,
   ),
+  PaymentOffer(
+    platformId: 'amazonfresh',
+    method: PaymentMethod.creditCard,
+    discountPercent: 10,
+    maxDiscountCap: 65,
+    minBasketValue: 249,
+  ),
+  PaymentOffer(
+    platformId: 'amazonfresh',
+    method: PaymentMethod.upi,
+    discountPercent: 6,
+    maxDiscountCap: 40,
+    minBasketValue: 199,
+  ),
+  PaymentOffer(
+    platformId: 'flipkartminutes',
+    method: PaymentMethod.upi,
+    discountPercent: 12,
+    maxDiscountCap: 55,
+    minBasketValue: 199,
+  ),
+  PaymentOffer(
+    platformId: 'flipkartminutes',
+    method: PaymentMethod.debitCard,
+    discountPercent: 7,
+    maxDiscountCap: 45,
+    minBasketValue: 299,
+  ),
 ];
