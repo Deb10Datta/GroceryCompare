@@ -3,76 +3,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../blocs/cart_bloc.dart';
 import '../../../blocs/category_filter_cubit.dart';
 import '../../../blocs/profile_bloc.dart';
+import '../../../core/utils/contact_validators.dart';
 import '../../../data/models/payment_method.dart';
+import '../../../data/models/profile_choices.dart';
 import '../../../data/repositories/catalog_repository.dart';
 import '../../../data/services/pincode_service.dart';
+import '../../../data/services/platform_session_manager.dart';
 import '../../widgets/app_icon_tile.dart';
+import '../../widgets/payment_options_editor.dart';
 import '../../widgets/platform_badge.dart';
 import '../../widgets/quirky_back_button.dart';
 
 const _stepCount = 5;
-
-/// Sex / gender categories offered on the name step. Stored on the
-/// profile for our own record keeping only.
-const sexChoices = [
-  ('Female', '♀️'),
-  ('Male', '♂️'),
-  ('Non-binary', '🌈'),
-  ('Prefer not to say', '🤫'),
-];
-
-/// Quirky life-stage "vibe" tiles picked on the name step — stored on the
-/// profile as the user's tribe, and the tile's emoji doubles as the avatar.
-const tribeChoices = [
-  ('Single and rocking', '🎸'),
-  ('Someone special on standby', '💘'),
-  ('About to be hitched', '💍'),
-  ('Newly formed Tag Team', '🤼'),
-  ('Prime Minister of the Household', '🏛️'),
-  ('Awaiting a Small Member', '🍼'),
-  ('Separated but a Beast', '🦁'),
-  ('Family Feud', '🎪'),
-  ("Still rolling at mid 30's", '🛹'),
-  ('Age is just a Number', '🎂'),
-];
-
-final _emailPattern = RegExp(r'^[\w.+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$');
-
-/// Quirky error for a bad email, or null when it's valid. Empty fields get
-/// no error text (the Next button already refuses to budge), so the form
-/// doesn't yell at people before they've even started typing.
-String? emailError(String value) {
-  final v = value.trim();
-  if (v.isEmpty) return null;
-  if (!v.contains('@')) {
-    return "That email is missing its @ — the little swirl is kind of the whole point 🌀";
-  }
-  if (!_emailPattern.hasMatch(v)) {
-    return 'Hmm, that email looks fishy 🐟 Try something like you@somewhere.com';
-  }
-  return null;
-}
-
-/// Quirky error for a phone number that isn't 10 digits, or null when valid.
-/// Accepts an optional +91 / 0 prefix and ignores spaces and dashes.
-String? phoneError(String value) {
-  var digits = value.trim().replaceAll(RegExp(r'[\s-]'), '');
-  if (digits.isEmpty) return null;
-  if (digits.startsWith('+91')) digits = digits.substring(3);
-  if (digits.length == 11 && digits.startsWith('0')) digits = digits.substring(1);
-  if (RegExp(r'[^\d]').hasMatch(digits)) {
-    return 'Phone numbers are a digits-only club 🕶️ — no letters allowed past the bouncer';
-  }
-  if (digits.length < 10) {
-    return 'Only ${digits.length} digit${digits.length == 1 ? '' : 's'}? Even carrier pigeons need 10 to find you 🐦';
-  }
-  if (digits.length > 10) {
-    return "That's ${digits.length} digits — a phone number and a half! Keep it to 10 ✂️";
-  }
-  return null;
-}
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -202,7 +147,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             },
           ));
       context.read<CategoryFilterCubit>().select(_categoryId);
-      context.go('/store-setup');
+
+      // The store-setup screen used to open the hidden per-store browser
+      // sessions on its way past; with it gone, onboarding does it directly
+      // so the dashboard lands with sessions already warm.
+      final pincode = _pincodeController.text.trim();
+      final location = _locationController.text.trim();
+      final manager = context.read<PlatformSessionManager>();
+      manager.startSessions(pincode: pincode, location: location);
+      manager.syncCart(context.read<CartBloc>().state);
+
+      context.go('/home/dashboard');
       return;
     }
     setState(() => _page++);
@@ -575,57 +530,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          ...PaymentMethod.values.map((method) => _buildPaymentTile(context, method)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPaymentTile(BuildContext context, PaymentMethod method) {
-    final selected = _payments.containsKey(method);
-    final chosenProviders = _payments[method] ?? const <String>{};
-
-    return Card(
-      child: Column(
-        children: [
-          CheckboxListTile(
-            value: selected,
-            controlAffinity: ListTileControlAffinity.leading,
-            title: Text('${method.emoji}  ${method.label}'),
-            onChanged: (checked) => setState(() {
-              if (checked == true) {
-                _payments[method] = <String>{};
-              } else {
-                _payments.remove(method);
-              }
+          PaymentOptionsEditor(
+            payments: _payments,
+            onChanged: (next) => setState(() {
+              _payments
+                ..clear()
+                ..addAll(next);
             }),
           ),
-          if (selected && method.providers.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(method.providerPrompt,
-                      style: Theme.of(context).textTheme.labelMedium),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: method.providers.map((provider) {
-                      return FilterChip(
-                        label: Text(provider),
-                        selected: chosenProviders.contains(provider),
-                        onSelected: (picked) => setState(() {
-                          final providers = _payments[method]!;
-                          picked ? providers.add(provider) : providers.remove(provider);
-                        }),
-                      );
-                    }).toList(),
-                  ),
-                ],
-              ),
-            ),
         ],
       ),
     );

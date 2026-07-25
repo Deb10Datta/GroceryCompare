@@ -9,23 +9,19 @@ import '../../../blocs/theme_mode_cubit.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency.dart';
 import '../../../data/models/savings_record.dart';
-import '../../../data/repositories/catalog_repository.dart';
 import '../../widgets/floating_tile.dart';
-import '../../widgets/platform_badge.dart';
+import '../../widgets/profile_avatar.dart';
+import '../../widgets/theme_wave_toggle.dart';
 import 'widgets/savings_master_badge.dart';
 import 'widgets/savings_roadmap.dart';
+import 'widgets/serviceability_card.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final catalog = context.read<CatalogRepository>();
     final profile = context.watch<ProfileBloc>().state;
-    final localStores = catalog.platformsServing(
-      pincode: profile.pincode,
-      location: profile.location,
-    );
 
     return Scaffold(
       appBar: AppBar(
@@ -34,33 +30,18 @@ class DashboardScreen extends StatelessWidget {
           BlocBuilder<ThemeModeCubit, ThemeMode>(
             builder: (context, mode) {
               // While the stored preference is still `system`, mirror the
-              // switch against whatever brightness the OS is handing us, so
-              // the first flip always toggles away from the current look.
+              // seascape against whatever brightness the OS is handing us, so
+              // the first tap always flips away from the current look.
               final isDark = switch (mode) {
                 ThemeMode.dark => true,
                 ThemeMode.light => false,
                 ThemeMode.system =>
                   MediaQuery.platformBrightnessOf(context) == Brightness.dark,
               };
-              return Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: Tooltip(
-                  message: isDark
-                      ? 'Dark theme · tap for light'
-                      : 'Light theme · tap for dark',
-                  child: Switch(
-                    value: isDark,
-                    onChanged: (value) =>
-                        context.read<ThemeModeCubit>().setDark(value),
-                    thumbIcon: WidgetStateProperty.resolveWith(
-                      (states) => Icon(
-                        states.contains(WidgetState.selected)
-                            ? Icons.dark_mode_outlined
-                            : Icons.light_mode_outlined,
-                      ),
-                    ),
-                  ),
-                ),
+              return ThemeWaveToggle(
+                isDark: isDark,
+                onToggle: (value) =>
+                    context.read<ThemeModeCubit>().setDark(value),
               );
             },
           ),
@@ -108,33 +89,40 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
-              if (profile.location.isNotEmpty) ...[
-                Text(
-                  'Stores operating in your locality 📍',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  profile.location,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const SizedBox(height: 8),
-                if (localStores.isEmpty)
-                  const Text('No partner stores found for this location yet.')
-                else
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: localStores.map((p) {
-                      return Chip(
-                        avatar: PlatformBadge(platform: p, size: 24),
-                        label: Text(p.name),
-                      );
-                    }).toList(),
+              const SizedBox(height: 12),
+              // Rectangular account card: everything from onboarding,
+              // editable on its own page.
+              FloatingTile(
+                child: Card(
+                  clipBehavior: Clip.antiAlias,
+                  margin: EdgeInsets.zero,
+                  child: ListTile(
+                    onTap: () => context.push('/account'),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    leading: ProfileAvatar(
+                      imageBase64: profile.avatarImageBase64,
+                      emoji: profile.avatarEmoji,
+                      size: 46,
+                    ),
+                    title: Text(
+                      profile.name.isEmpty ? 'Your account' : profile.name,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    subtitle: const Text('View or edit your details'),
+                    trailing: const Icon(Icons.arrow_forward_rounded),
                   ),
-                const SizedBox(height: 24),
-              ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              // The one place the app reports store coverage — it also owns
+              // the Google handoff and the "add a store by hand" flow.
+              const ServiceabilityCard(),
+              const SizedBox(height: 24),
               FloatingTile(
                 interactive: false,
                 child: SavingsMasterBadge(totalSavings: total),

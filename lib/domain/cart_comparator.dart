@@ -1,4 +1,5 @@
 import '../data/models/coupon.dart';
+import '../data/models/custom_platform.dart';
 import '../data/models/grocery_platform.dart';
 import '../data/models/payment_method.dart';
 import '../data/models/payment_offer.dart';
@@ -45,6 +46,14 @@ class CartComparator {
     Set<PaymentMethod> ownedMethods, {
     List<GroceryPlatform>? platforms,
   }) {
+    // Hand-added stores carry no price offers, so `priceOf` would throw on
+    // the first item. Catch the mistake at the boundary with a clear
+    // message instead of a StateError from deep inside the loop.
+    assert(
+      platforms == null || platforms.every((p) => !isCustomPlatformId(p.id)),
+      'CartComparator cannot rank hand-added stores — they have no price '
+      'data. Render them separately (see CustomPlatformCard).',
+    );
     final results = <PlatformTotal>[];
     for (final platform in platforms ?? catalog.platforms) {
       var rawTotal = 0.0;

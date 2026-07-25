@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/utils/currency.dart';
+import '../../../../core/utils/safe_launch.dart';
 import '../../../../data/models/coupon.dart';
 import '../../../../data/models/product.dart';
 import '../../../../data/services/platform_session_manager.dart';
@@ -98,7 +98,12 @@ class _PlatformHandoffSheetState extends State<PlatformHandoffSheet> {
 
   Future<void> _openItem(Product product) async {
     final uri = widget.total.platform.searchUri(product.displayName);
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
+    final launched = await safeLaunchUrl(uri);
+    if (!launched && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Couldn't open the $_platformName search.")),
+      );
+    }
   }
 
   Future<void> _openStore() async {
@@ -118,10 +123,7 @@ class _PlatformHandoffSheetState extends State<PlatformHandoffSheet> {
     }
 
     // Fallback for targets without WebView support: external browser.
-    final launched = await launchUrl(
-      widget.total.platform.websiteUri,
-      mode: LaunchMode.externalApplication,
-    );
+    final launched = await safeLaunchUrl(widget.total.platform.websiteUri);
     if (!mounted) return;
     if (launched) {
       setState(() => _siteOpened = true);

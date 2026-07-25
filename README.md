@@ -23,7 +23,11 @@ price-comparison app, but:
   curated.** Your PIN code is validated live against the free India Post
   API and resolved to a locality; which stores "deliver" there comes from
   a curated metro map (with an offline postal-prefix fallback), because
-  the platforms expose no public serviceability API.
+  the platforms expose no public serviceability API. The dashboard's
+  store-coverage card shows this read, hands you off to a **real Google
+  search** for your PIN to double-check it, and lets you **add a store by
+  hand** — hand-added stores carry no price data, so they're flagged for
+  you to check manually rather than scored against the rest.
 - **Checkout hands you off to the real store.** There is no partner API
   to pre-fill a third-party cart, so the app preps your shopping list and
   coupon code, then opens the chosen platform's own website to finish the
@@ -56,18 +60,21 @@ to the grocery platforms).
 Type a 6-digit PIN and the app validates it against the **India Post
 API**, resolves your locality (here `560034` → Agara, Bangalore), and
 shows exactly which of the five stores deliver to you. Pick your usual
-category and payment method, and the store-setup screen keeps **only the
-serviceable stores** ready — on Android/iOS it opens a hidden browser
-session for each one.
+category and payment method to finish onboarding and you land straight on
+the dashboard, whose **store-coverage card** lists the serviceable stores,
+offers a **Verify on Google** button (a real search for your PIN, since no
+store publishes a serviceability API), and lets you **add a store by
+hand**. On Android/iOS a hidden browser session is opened for each
+serviceable store as onboarding wraps up.
 
-| Live PIN serviceability | Payment preference | Store setup |
+| Live PIN serviceability | Payment preference | Store coverage |
 |---|---|---|
-| ![PIN code check](docs/screenshots/onboarding_pincode.png) | ![Payment step](docs/screenshots/onboarding_payment.png) | ![Store setup](docs/screenshots/store_setup.png) |
+| ![PIN code check](docs/screenshots/onboarding_pincode.png) | ![Payment step](docs/screenshots/onboarding_payment.png) | ![Store coverage card on the dashboard](docs/screenshots/store_setup.png) |
 
 ### 3 · Shop the catalog, scoped to your area
 
-The dashboard is home base: start shopping, see your local stores, and
-track savings. The catalog shows 23 categories of branded products, and
+The dashboard is home base: start shopping, check which stores cover your
+PIN, and track savings. The catalog shows 23 categories of branded products, and
 **every price you see is hunted only across the stores that deliver to
 your PIN** — the product page lines up each store's price, coupon code,
 min-basket gate, and a live expiry countdown, with bookmarks one tap away.
@@ -95,15 +102,16 @@ your savings; bookmarked offers wait in their own tab with countdowns.
 |---|---|
 | **Onboarding** | Five steps: name + sex category + vibe tile; validated email/phone (record keeping only); PIN code with live serviceability check; favorite category; preferred payment. Runs once; persisted locally. |
 | **PIN-code serviceability** | Live India Post validation with locality resolution and an offline postal-prefix fallback. Every price surface in the app is scoped to the stores serving that PIN. |
-| **Store setup** | One-time screen that keeps only serviceable stores; on Android/iOS it opens a hidden browser session per store that mirrors your cart as you shop. |
-| **Dashboard** | Start-shopping shortcut, local stores, gamified **Savings Master** badge, savings roadmap, active orders, and order history. |
+| **Store coverage** | A single dashboard card, re-resolved when your PIN changes: which stores deliver, a **Verify on Google** handoff (a real search for your PIN), and **add-a-store-by-hand** behind a confirmation step. Hand-added stores carry no prices, so they're flagged to check manually. On Android/iOS a hidden browser session is kept warm per serviceable store and mirrors your cart as you shop. |
+| **Dashboard** | Start-shopping shortcut, your account card, the store-coverage card, gamified **Savings Master** badge, savings roadmap, active orders, and order history. |
+| **Account** | Every onboarding answer editable in one place. The avatar is an uploaded photo (kept on-device) or your vibe's symbol, and changing your vibe plays a themed 3-second celebration — confetti, rising hearts, a sparkling ring, a fridge collecting sticky notes… one per vibe. |
 | **Product catalog** | 23 categories, brand-level products (the same product type from multiple brands at different prices), pre-filtered to your favorite category; each card shows the best coupon-applied price and the winning store. |
 | **Product detail** | Serviceable stores' prices side by side — base price, coupon code, min basket, live expiry countdown — plus per-offer bookmarks and a quantity stepper. |
-| **Cart comparison** | Whole-basket totals per serviceable store with coupons and payment offers applied, cheapest first. Stores that don't deliver show no total and no buy link. |
+| **Cart comparison** | Whole-basket totals per serviceable store with coupons and payment offers applied, cheapest first. Stores that don't deliver show no total and no buy link; stores you added by hand sit below the ranked list with a note to check them manually. |
 | **Checkout handoff** | Copyable shopping list + coupon code, per-item search deep links, then the store's own website — a promoted in-app tab on Android/iOS (other stores' hidden tabs auto-close) or the external browser elsewhere. |
 | **Order lifecycle** | Confirmed orders sit under "Active orders" until you tap **Mark delivered**, then join order history. |
 | **Savings gamification** | Badge tiers (Bargain Rookie 🌱 → Frugal Legend 👑) plus a quirky roadmap of things your savings could buy (☕ chai → ✈️ a weekend trip). |
-| **Bright pop design** | Neo-brutalist orange/yellow/blue/green on cream with thick black outlines, and **floating tiles** lit from the screen centre — shadows lean as you scroll, cards lift on hover and press down on tap. |
+| **Warm "Market" design** | Cream canvas with a tangerine accent, Instrument Serif headlines over Plus Jakarta Sans, and soft warm-tinted shadows instead of hard borders. **Floating tiles** are lit from the screen centre — shadows lean as you scroll, cards lift on hover and press down on tap. A **`THEME :` control** flips light↔dark as a sun sets and a moon rises over animated tides. |
 
 ## Dependencies
 
@@ -118,8 +126,9 @@ Runtime packages (see `pubspec.yaml`):
 | `go_router` | ^15.1.2 | Navigation: onboarding redirect, bottom-nav shell, deep links |
 | `intl` | ^0.20.2 | ₹ currency and date formatting |
 | `http` | ^1.2.2 | Live PIN-code lookups against the India Post API |
-| `url_launcher` | ^6.3.1 | Opens the chosen store's website (external-browser fallback) |
+| `url_launcher` | ^6.3.1 | Opens the chosen store's website and the Google serviceability search (external browser) |
 | `webview_flutter` | ^4.10.0 | Hidden per-store sessions + in-app checkout tab (Android/iOS) |
+| `image_picker` | ^1.1.2 | Avatar photo upload on the account page |
 
 Dev packages: `flutter_test`, `flutter_lints` ^6.0.0, and
 `integration_test`/`flutter_driver` (screenshot walkthrough).
@@ -156,8 +165,8 @@ Environment: Dart SDK ^3.12.2 (comes with a current stable Flutter).
 
 ```bash
 flutter analyze   # static analysis — should report no issues
-flutter test      # unit tests: cart math, coupon/payment gating,
-                  # savings tiers, PIN serviceability, catalog data
+flutter test      # unit tests: cart math, coupon/payment gating, savings
+                  # tiers, PIN serviceability, catalog data, custom stores
 ```
 
 ### Regenerating the screenshots
@@ -188,7 +197,7 @@ lib/
   domain/           Pure business logic: CartComparator, BestOffer,
                     location availability, savings tiers, roadmap items
   blocs/            ProfileBloc, CartBloc, BookmarkBloc, SavingsBloc,
-                    CategoryFilterCubit
+                    CategoryFilterCubit, ThemeModeCubit, CustomPlatformsCubit
   presentation/
     helpers/        watchServingPlatforms (location-scoped store list)
     screens/        One folder per screen, with screen-local widgets
@@ -198,7 +207,7 @@ lib/
   main.dart         Entry point, HydratedBloc storage init
 integration_test/   Scripted walkthrough that captures README screenshots
 test/               Unit tests: cart math, savings tiers, serviceability,
-                    best offers, catalog consistency
+                    best offers, catalog consistency, custom stores
 ```
 
 ## Known limitations
@@ -212,3 +221,8 @@ test/               Unit tests: cart math, savings tiers, serviceability,
   web/desktop support) — other targets fall back to the external browser.
 - The India Post API is called from the browser on web builds and can be
   blocked by CORS; the app then shows its offline PIN estimate instead.
+- Serviceability is a curated read, not a live search. No store publishes a
+  serviceability API, and Google's results can't be pulled into the app
+  (their terms forbid scraping, and CORS blocks it on web anyway). So the
+  coverage card shows our best read and hands you off to a real Google
+  search to verify, rather than pretending to have fetched the answer.

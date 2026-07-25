@@ -33,8 +33,19 @@ class OnboardingCompleted extends ProfileEvent {
   });
 }
 
+/// Full replacement of the profile from the account screen. The bloc
+/// forces `onboardingComplete` to stay true so an edit can never
+/// accidentally bounce the user back into onboarding.
+class ProfileUpdated extends ProfileEvent {
+  final UserProfile profile;
+  const ProfileUpdated(this.profile);
+}
+
 class ProfileBloc extends HydratedBloc<ProfileEvent, UserProfile> {
   ProfileBloc() : super(const UserProfile()) {
+    on<ProfileUpdated>((event, emit) {
+      emit(event.profile.copyWith(onboardingComplete: true));
+    });
     on<OnboardingCompleted>((event, emit) {
       emit(UserProfile(
         name: event.name,

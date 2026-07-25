@@ -5,10 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'blocs/bookmark_bloc.dart';
 import 'blocs/cart_bloc.dart';
 import 'blocs/category_filter_cubit.dart';
+import 'blocs/custom_platforms_cubit.dart';
 import 'blocs/profile_bloc.dart';
 import 'blocs/savings_bloc.dart';
 import 'blocs/theme_mode_cubit.dart';
 import 'core/router/app_router.dart';
+import 'core/router/go_router_refresh_stream.dart';
 import 'core/theme/app_theme.dart';
 import 'data/repositories/catalog_repository.dart';
 import 'data/services/platform_session_manager.dart';
@@ -25,6 +27,7 @@ class _CompareGroceryAppState extends State<CompareGroceryApp> {
   late final PlatformSessionManager _sessionManager;
   late final ProfileBloc _profileBloc;
   late final CartBloc _cartBloc;
+  late final GoRouterRefreshStream _routerRefresh;
   late final GoRouter _router;
 
   @override
@@ -33,7 +36,10 @@ class _CompareGroceryAppState extends State<CompareGroceryApp> {
     _sessionManager = PlatformSessionManager(catalog: _catalog);
     _profileBloc = ProfileBloc();
     _cartBloc = CartBloc();
-    _router = buildAppRouter(_profileBloc);
+    // Owned here, not inside buildAppRouter: GoRouter never disposes its
+    // refreshListenable, so whoever creates it must also dispose it.
+    _routerRefresh = GoRouterRefreshStream(_profileBloc.stream);
+    _router = buildAppRouter(_profileBloc, refreshListenable: _routerRefresh);
 
     // Returning users skip onboarding, so their hidden store sessions are
     // reopened here from the persisted profile and cart.
@@ -49,6 +55,8 @@ class _CompareGroceryAppState extends State<CompareGroceryApp> {
 
   @override
   void dispose() {
+    _router.dispose();
+    _routerRefresh.dispose();
     _sessionManager.dispose();
     _profileBloc.close();
     _cartBloc.close();
@@ -70,6 +78,7 @@ class _CompareGroceryAppState extends State<CompareGroceryApp> {
           BlocProvider<SavingsBloc>(create: (_) => SavingsBloc()),
           BlocProvider<CategoryFilterCubit>(create: (_) => CategoryFilterCubit()),
           BlocProvider<ThemeModeCubit>(create: (_) => ThemeModeCubit()),
+          BlocProvider<CustomPlatformsCubit>(create: (_) => CustomPlatformsCubit()),
         ],
         child: BlocListener<CartBloc, Map<String, int>>(
           // Every cart change is mirrored into the hidden store sessions,

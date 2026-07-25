@@ -3,12 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../blocs/cart_bloc.dart';
+import '../../../blocs/custom_platforms_cubit.dart';
 import '../../../blocs/profile_bloc.dart';
 import '../../../blocs/savings_bloc.dart';
 import '../../../data/repositories/catalog_repository.dart';
 import '../../../data/services/platform_session_manager.dart';
 import '../../../domain/cart_comparator.dart';
 import 'widgets/cart_line_item.dart';
+import 'widgets/custom_platform_card.dart';
 import 'widgets/platform_comparison_card.dart';
 import 'widgets/platform_handoff_sheet.dart';
 
@@ -42,6 +44,7 @@ class CartScreen extends StatelessWidget {
           }
 
           final profile = context.watch<ProfileBloc>().state;
+          final customPlatforms = context.watch<CustomPlatformsCubit>().state;
           // Only stores that actually deliver to the user's PIN code get a
           // total and a checkout link; the rest aren't shown at all.
           final servingPlatforms = catalog.platformsServing(
@@ -113,6 +116,19 @@ class CartScreen extends StatelessWidget {
                     context.go('/home/dashboard');
                   },
                 ),
+              // Stores the user added by hand sit below the scored list —
+              // we hold no prices for them, so they can't be ranked.
+              if (customPlatforms.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  'Your own stores',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
+                ...customPlatforms.map(
+                  (c) => CustomPlatformCard(platform: c),
+                ),
+              ],
             ],
           );
         },

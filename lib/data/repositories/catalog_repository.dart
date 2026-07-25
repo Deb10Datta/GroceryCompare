@@ -15,14 +15,18 @@ import '../models/product.dart';
 /// Read-only catalog of platforms, products, prices, coupons and payment
 /// offers. Backed by static mock data today, but every lookup is behind
 /// this repository so a real pricing API could be swapped in later.
+///
+/// Every list is wrapped unmodifiable so "read-only" is enforced, not just
+/// promised — a stray `catalog.platforms.add(...)` throws instead of
+/// silently corrupting the catalog for every other screen.
 class CatalogRepository {
   CatalogRepository()
-      : platforms = mockPlatforms,
-        categories = mockCategories,
-        products = mockProducts,
-        priceOffers = buildMockPriceOffers(),
-        coupons = buildMockCoupons(),
-        paymentOffers = mockPaymentOffers;
+      : platforms = List.unmodifiable(mockPlatforms),
+        categories = List.unmodifiable(mockCategories),
+        products = List.unmodifiable(mockProducts),
+        priceOffers = List.unmodifiable(buildMockPriceOffers()),
+        coupons = List.unmodifiable(buildMockCoupons()),
+        paymentOffers = List.unmodifiable(mockPaymentOffers);
 
   final List<GroceryPlatform> platforms;
   final List<GroceryCategory> categories;

@@ -102,16 +102,20 @@ void main() {
     await binding.takeScreenshot('onboarding_payment');
     await tapVisible(tester, find.text('Set up my stores 🏪'));
 
-    // ── Store setup (serviceable stores only) ───────────────────────
-    await pumpUntilFound(tester, find.text("Let's start saving! 🚀"));
-    await settle(tester);
-    await binding.takeScreenshot('store_setup');
-    await tapVisible(tester, find.text("Let's start saving! 🚀"));
-
     // ── Dashboard ───────────────────────────────────────────────────
+    // Onboarding lands straight here now — store coverage is reported by
+    // the dashboard's serviceability card instead of its own screen.
     await pumpUntilFound(tester, find.text('Start shopping'));
     await settle(tester, const Duration(seconds: 1));
     await binding.takeScreenshot('dashboard');
+
+    // ── Store coverage for the PIN code (single source of truth) ────
+    // Keeps the legacy `store_setup` filename so the README's image
+    // reference stays valid.
+    final coverage = find.textContaining('Stores serving');
+    await tester.ensureVisible(coverage.first);
+    await settle(tester, const Duration(seconds: 1));
+    await binding.takeScreenshot('store_setup');
 
     // ── Product list ────────────────────────────────────────────────
     await tapVisible(tester, find.text('Start shopping'));

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../blocs/profile_bloc.dart';
+import '../../presentation/screens/account/account_screen.dart';
 import '../../presentation/screens/bookmarks/bookmarks_screen.dart';
 import '../../presentation/screens/cart/cart_screen.dart';
 import '../../presentation/screens/dashboard/dashboard_screen.dart';
@@ -9,13 +10,17 @@ import '../../presentation/screens/home/home_shell.dart';
 import '../../presentation/screens/onboarding/onboarding_screen.dart';
 import '../../presentation/screens/product_detail/product_detail_screen.dart';
 import '../../presentation/screens/products/product_list_screen.dart';
-import '../../presentation/screens/store_setup/store_setup_screen.dart';
-import 'go_router_refresh_stream.dart';
 
-GoRouter buildAppRouter(ProfileBloc profileBloc) {
+/// [refreshListenable] is created and disposed by the caller (see
+/// `_CompareGroceryAppState`) — GoRouter listens to it but never owns it,
+/// so building it inline here would leak its stream subscription.
+GoRouter buildAppRouter(
+  ProfileBloc profileBloc, {
+  required Listenable refreshListenable,
+}) {
   return GoRouter(
     initialLocation: '/',
-    refreshListenable: GoRouterRefreshStream(profileBloc.stream),
+    refreshListenable: refreshListenable,
     redirect: (context, state) {
       final onboardingComplete = profileBloc.state.onboardingComplete;
       final goingToOnboarding = state.matchedLocation == '/onboarding';
@@ -31,10 +36,6 @@ GoRouter buildAppRouter(ProfileBloc profileBloc) {
       GoRoute(
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
-      ),
-      GoRoute(
-        path: '/store-setup',
-        builder: (context, state) => const StoreSetupScreen(),
       ),
       ShellRoute(
         builder: (context, state, child) => HomeShell(child: child),
@@ -61,6 +62,10 @@ GoRouter buildAppRouter(ProfileBloc profileBloc) {
         path: '/product/:id',
         builder: (context, state) =>
             ProductDetailScreen(productId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/account',
+        builder: (context, state) => const AccountScreen(),
       ),
     ],
   );
