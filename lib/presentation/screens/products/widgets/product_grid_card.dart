@@ -36,6 +36,7 @@ class _ProductGridCardState extends State<ProductGridCard> {
     final catalog = context.read<CatalogRepository>();
     final selected = widget.family[_selectedIndex];
     final category = catalog.categoryById(selected.categoryId);
+    final imageInfo = catalog.imageInfoFor(selected.familyId);
     final theme = Theme.of(context);
     final palette = theme.extension<AppPalette>()!;
 
@@ -60,6 +61,7 @@ class _ProductGridCardState extends State<ProductGridCard> {
               children: [
                 Center(
                   child: AppIconTile(
+                    imageUrl: imageInfo?.url,
                     emoji: selected.emoji,
                     color: category.color,
                     size: 52,
@@ -94,7 +96,10 @@ class _ProductGridCardState extends State<ProductGridCard> {
                     padding: const EdgeInsets.only(top: 2),
                     child: Row(
                       children: [
-                        PlatformBadge(platform: visibleRows[i].platform, size: 16),
+                        PlatformBadge(
+                          platform: visibleRows[i].platform,
+                          size: 16,
+                        ),
                         const SizedBox(width: 4),
                         if (i == 0)
                           Padding(

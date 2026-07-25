@@ -4,6 +4,7 @@ import '../mock/mock_coupons.dart';
 import '../mock/mock_payment_offers.dart';
 import '../mock/mock_platforms.dart';
 import '../mock/mock_price_offers.dart';
+import '../mock/mock_product_images.dart';
 import '../mock/mock_products.dart';
 import '../models/coupon.dart';
 import '../models/grocery_category.dart';
@@ -11,6 +12,7 @@ import '../models/grocery_platform.dart';
 import '../models/payment_offer.dart';
 import '../models/price_offer.dart';
 import '../models/product.dart';
+import '../models/product_image_info.dart';
 
 /// Read-only catalog of platforms, products, prices, coupons and payment
 /// offers. Backed by static mock data today, but every lookup is behind
@@ -21,12 +23,13 @@ import '../models/product.dart';
 /// silently corrupting the catalog for every other screen.
 class CatalogRepository {
   CatalogRepository()
-      : platforms = List.unmodifiable(mockPlatforms),
-        categories = List.unmodifiable(mockCategories),
-        products = List.unmodifiable(mockProducts),
-        priceOffers = List.unmodifiable(buildMockPriceOffers()),
-        coupons = List.unmodifiable(buildMockCoupons()),
-        paymentOffers = List.unmodifiable(mockPaymentOffers);
+    : platforms = List.unmodifiable(mockPlatforms),
+      categories = List.unmodifiable(mockCategories),
+      products = List.unmodifiable(mockProducts),
+      priceOffers = List.unmodifiable(buildMockPriceOffers()),
+      coupons = List.unmodifiable(buildMockCoupons()),
+      paymentOffers = List.unmodifiable(mockPaymentOffers),
+      productImages = Map.unmodifiable(mockProductImages);
 
   final List<GroceryPlatform> platforms;
   final List<GroceryCategory> categories;
@@ -34,6 +37,11 @@ class CatalogRepository {
   final List<PriceOffer> priceOffers;
   final List<Coupon> coupons;
   final List<PaymentOffer> paymentOffers;
+  final Map<String, ProductImageInfo> productImages;
+
+  /// A real photo for this product family, if one was confidently sourced —
+  /// see tool/refresh_product_images.dart. Absent means fall back to emoji.
+  ProductImageInfo? imageInfoFor(String familyId) => productImages[familyId];
 
   GroceryPlatform platformById(String id) =>
       platforms.firstWhere((p) => p.id == id);

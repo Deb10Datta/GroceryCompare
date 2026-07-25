@@ -1,0 +1,37 @@
+name: Refresh Product Images
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # weekly, Monday 06:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev_branch
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - run: flutter pub get
+
+      - run: dart run tool/refresh_product_images.dart
+
+      - run: flutter analyze
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git diff --quiet lib/data/mock/mock_product_images.dart || (
+            git add lib/data/mock/mock_product_images.dart &&
+            git commit -m "Refresh product images from Open Food Facts / Wikimedia Commons" &&
+            git push origin HEAD:dev_branch
+          )

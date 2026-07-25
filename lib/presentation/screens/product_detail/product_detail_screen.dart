@@ -35,25 +35,38 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
     final category = catalog.categoryById(product.categoryId);
     final siblings = catalog.productsInFamily(product.familyId);
+    final imageInfo = catalog.imageInfoFor(product.familyId);
 
     return Scaffold(
       appBar: AppBar(title: Text(product.displayName)),
-      floatingActionButton: QuirkyBackButton(onPressed: () => Navigator.of(context).pop()),
+      floatingActionButton: QuirkyBackButton(
+        onPressed: () => Navigator.of(context).pop(),
+      ),
       floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Row(
             children: [
-              AppIconTile(emoji: product.emoji, color: category.color, size: 56),
+              AppIconTile(
+                imageUrl: imageInfo?.url,
+                emoji: product.emoji,
+                color: category.color,
+                size: 56,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(product.displayName, style: Theme.of(context).textTheme.titleLarge),
                     Text(
-                      product.brand.isEmpty ? product.unit : '${product.unit} · by ${product.brand}',
+                      product.displayName,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    Text(
+                      product.brand.isEmpty
+                          ? product.unit
+                          : '${product.unit} · by ${product.brand}',
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ],
@@ -69,8 +82,21 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               onSelected: (i) => context.replace('/product/${siblings[i].id}'),
             ),
           ],
+          if (imageInfo != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                'Photo: ${imageInfo.attribution}',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
           const SizedBox(height: 16),
-          Text('Compare across platforms', style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            'Compare across platforms',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           if (hiddenCount > 0)
             Padding(
               padding: const EdgeInsets.only(top: 4),
@@ -98,9 +124,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               IconButton(
                 icon: const Icon(Icons.remove_circle_outline),
                 tooltip: 'Decrease quantity',
-                onPressed: _quantity > 1 ? () => setState(() => _quantity--) : null,
+                onPressed: _quantity > 1
+                    ? () => setState(() => _quantity--)
+                    : null,
               ),
-              Text('$_quantity', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                '$_quantity',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               IconButton(
                 tooltip: 'Increase quantity',
                 icon: const Icon(Icons.add_circle_outline),
@@ -111,9 +142,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           const SizedBox(height: 8),
           FilledButton.icon(
             onPressed: () {
-              context.read<CartBloc>().add(CartItemAdded(product.id, quantity: _quantity));
+              context.read<CartBloc>().add(
+                CartItemAdded(product.id, quantity: _quantity),
+              );
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Added $_quantity × ${product.displayName} to cart 🛒')),
+                SnackBar(
+                  content: Text(
+                    'Added $_quantity × ${product.displayName} to cart 🛒',
+                  ),
+                ),
               );
               setState(() => _quantity = 1);
             },
