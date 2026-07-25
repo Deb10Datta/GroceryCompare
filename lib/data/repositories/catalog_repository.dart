@@ -55,6 +55,20 @@ class CatalogRepository {
   List<Product> productsByCategory(String categoryId) =>
       products.where((p) => p.categoryId == categoryId).toList();
 
+  /// All pack-size variants sharing a family, in catalog order.
+  List<Product> productsInFamily(String familyId) =>
+      products.where((p) => p.familyId == familyId).toList();
+
+  /// [productsByCategory] grouped by family — one entry per distinct product
+  /// a user actually browses, each carrying its pack-size variants.
+  List<List<Product>> familiesByCategory(String categoryId) {
+    final byFamily = <String, List<Product>>{};
+    for (final product in productsByCategory(categoryId)) {
+      byFamily.putIfAbsent(product.familyId, () => []).add(product);
+    }
+    return byFamily.values.toList();
+  }
+
   double priceOf(String productId, String platformId) {
     for (final offer in priceOffers) {
       if (offer.productId == productId && offer.platformId == platformId) {

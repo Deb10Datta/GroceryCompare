@@ -1,28 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../blocs/cart_bloc.dart';
-import '../../../data/models/coupon.dart';
-import '../../../data/models/grocery_platform.dart';
 import '../../../data/repositories/catalog_repository.dart';
+import '../../../domain/platform_offer_rows.dart';
 import '../../helpers/serving_platforms.dart';
 import '../../widgets/app_icon_tile.dart';
+import '../../widgets/pack_size_pill_row.dart';
 import '../../widgets/quirky_back_button.dart';
 import 'widgets/platform_price_row.dart';
-
-class _PlatformRowData {
-  final GroceryPlatform platform;
-  final double base;
-  final double effective;
-  final Coupon? coupon;
-
-  const _PlatformRowData({
-    required this.platform,
-    required this.base,
-    required this.effective,
-    required this.coupon,
-  });
-}
 
 class ProductDetailScreen extends StatefulWidget {
   final String productId;
@@ -44,20 +31,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     // Compare prices only across the stores delivering to the user.
     final servingPlatforms = watchServingPlatforms(context);
     final hiddenCount = catalog.platforms.length - servingPlatforms.length;
-    final rows = servingPlatforms.map((platform) {
-      final base = catalog.priceOf(product.id, platform.id);
-      final coupon = catalog.couponForPlatform(platform.id);
-      final discount = coupon?.previewDiscount(base) ?? 0;
-      return _PlatformRowData(
-        platform: platform,
-        base: base,
-        effective: base - discount,
-        coupon: coupon,
-      );
-    }).toList()
-      ..sort((a, b) => a.effective.compareTo(b.effective));
+    final rows = platformOfferRows(catalog, product, servingPlatforms);
 
     final category = catalog.categoryById(product.categoryId);
+    final siblings = catalog.productsInFamily(product.familyId);
 
     return Scaffold(
       appBar: AppBar(title: Text(product.displayName)),
@@ -84,6 +61,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               ),
             ],
           ),
+          if (siblings.length > 1) ...[
+            const SizedBox(height: 12),
+            PackSizePillRow(
+              units: [for (final s in siblings) s.unit],
+              selectedIndex: siblings.indexOf(product),
+              onSelected: (i) => context.replace('/product/${siblings[i].id}'),
+            ),
+          ],
           const SizedBox(height: 16),
           Text('Compare across platforms', style: Theme.of(context).textTheme.titleMedium),
           if (hiddenCount > 0)
@@ -100,8 +85,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             PlatformPriceRow(
               product: product,
               platform: rows[i].platform,
-              basePrice: rows[i].base,
-              effectivePrice: rows[i].effective,
+              basePrice: rows[i].basePrice,
+              effectivePrice: rows[i].effectivePrice,
               coupon: rows[i].coupon,
               isBest: i == 0,
             ),

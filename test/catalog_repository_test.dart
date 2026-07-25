@@ -29,4 +29,37 @@ void main() {
           reason: '${product.id} has unknown category ${product.categoryId}');
     }
   });
+
+  test('productsInFamily returns every variant sharing a familyId', () {
+    final familyId = catalog.products.first.familyId;
+    final siblings = catalog.productsInFamily(familyId);
+
+    expect(siblings, isNotEmpty);
+    for (final product in siblings) {
+      expect(product.familyId, familyId);
+    }
+    final expectedCount =
+        catalog.products.where((p) => p.familyId == familyId).length;
+    expect(siblings.length, expectedCount);
+  });
+
+  test('familiesByCategory groups every product in the category exactly once', () {
+    for (final category in catalog.categories) {
+      final families = catalog.familiesByCategory(category.id);
+      final flattened = families.expand((f) => f).toList();
+
+      expect(flattened.length, catalog.productsByCategory(category.id).length);
+      expect(flattened.toSet().length, flattened.length,
+          reason: 'a product appeared in more than one family group');
+
+      for (final family in families) {
+        expect(family, isNotEmpty);
+        final familyId = family.first.familyId;
+        for (final product in family) {
+          expect(product.familyId, familyId);
+          expect(product.categoryId, category.id);
+        }
+      }
+    }
+  });
 }

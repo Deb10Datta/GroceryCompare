@@ -97,7 +97,7 @@ class _AllCategoriesView extends StatelessWidget {
         final category = categories[i - 1];
         return _CategorySection(
           category: category,
-          products: catalog.productsByCategory(category.id),
+          families: catalog.familiesByCategory(category.id),
         );
       },
     );
@@ -158,9 +158,9 @@ class _HeroBanner extends StatelessWidget {
 
 class _CategorySection extends StatelessWidget {
   final GroceryCategory category;
-  final List<Product> products;
+  final List<List<Product>> families;
 
-  const _CategorySection({required this.category, required this.products});
+  const _CategorySection({required this.category, required this.families});
 
   @override
   Widget build(BuildContext context) {
@@ -185,21 +185,21 @@ class _CategorySection extends StatelessWidget {
               TextButton(
                 onPressed: () =>
                     context.read<CategoryFilterCubit>().select(category.id),
-                child: Text('See all (${products.length})'),
+                child: Text('See all (${families.length})'),
               ),
             ],
           ),
         ),
         SizedBox(
-          height: 210,
+          height: 250,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-            itemCount: products.length,
+            itemCount: families.length,
             separatorBuilder: (_, _) => const SizedBox(width: 10),
             itemBuilder: (context, i) => SizedBox(
-              width: 150,
-              child: ProductGridCard(product: products[i]),
+              width: 160,
+              child: ProductGridCard(family: families[i]),
             ),
           ),
         ),
@@ -218,7 +218,7 @@ class _CategoryGridView extends StatelessWidget {
   Widget build(BuildContext context) {
     final catalog = context.read<CatalogRepository>();
     final category = catalog.categoryById(categoryId);
-    final products = catalog.productsByCategory(categoryId);
+    final families = catalog.familiesByCategory(categoryId);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -239,7 +239,7 @@ class _CategoryGridView extends StatelessWidget {
                 ),
               ),
               Text(
-                '${products.length} items',
+                '${families.length} items',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
@@ -254,10 +254,10 @@ class _CategoryGridView extends StatelessWidget {
               crossAxisCount: 2,
               crossAxisSpacing: 10,
               mainAxisSpacing: 10,
-              mainAxisExtent: 198,
+              mainAxisExtent: 250,
             ),
-            itemCount: products.length,
-            itemBuilder: (context, i) => ProductGridCard(product: products[i]),
+            itemCount: families.length,
+            itemBuilder: (context, i) => ProductGridCard(family: families[i]),
           ),
         ),
       ],

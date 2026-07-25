@@ -1,153 +1,142 @@
 import '../models/product.dart';
 
-/// Mock catalog spanning all 23 categories. Several product types are
-/// deliberately offered by more than one brand (e.g. Running Shoes by both
-/// Nike and Adidas) so brand-vs-brand comparison shows up naturally in the
-/// list. Prices are realistic ballpark MRPs in ₹; per-platform variation is
-/// layered on top in mock_price_offers.dart.
+/// Mock catalog spanning all 12 grocery categories. Several products are
+/// offered in more than one pack size (sharing a `familyId`) so the product
+/// list can show pack-size pills the way a real quick-commerce catalog does
+/// — e.g. "Amul Gold Full Cream Milk" as both 500 ml and 1 l rows under the
+/// same family. Prices are realistic ballpark MRPs in ₹; per-platform
+/// variation is layered on top in mock_price_offers.dart.
 const List<Product> mockProducts = [
-  // Electronics
-  Product(id: 'boat_headphones', categoryId: 'electronics', brand: 'boAt', name: 'Wireless Headphones', unit: '1 pc', emoji: '🎧', basePrice: 1999),
-  Product(id: 'sony_headphones', categoryId: 'electronics', brand: 'Sony', name: 'Wireless Headphones', unit: '1 pc', emoji: '🎧', basePrice: 8990),
-  Product(id: 'mi_power_bank', categoryId: 'electronics', brand: 'Mi', name: 'Power Bank 10000 mAh', unit: '1 pc', emoji: '🔋', basePrice: 1299),
-  Product(id: 'samsung_smart_tv', categoryId: 'electronics', brand: 'Samsung', name: '43" Smart TV', unit: '1 pc', emoji: '📺', basePrice: 28990),
-  Product(id: 'jbl_speaker', categoryId: 'electronics', brand: 'JBL', name: 'Bluetooth Speaker', unit: '1 pc', emoji: '🔊', basePrice: 2999),
+  // Fresh Vegetables
+  Product(id: 'local_tomato_500g', familyId: 'local_tomato', categoryId: 'fresh_vegetables', brand: 'Local', name: 'Tomato', unit: '500 g', emoji: '🍅', basePrice: 25),
+  Product(id: 'local_tomato_1kg', familyId: 'local_tomato', categoryId: 'fresh_vegetables', brand: 'Local', name: 'Tomato', unit: '1 kg', emoji: '🍅', basePrice: 45),
+  Product(id: 'local_onion_500g', familyId: 'local_onion', categoryId: 'fresh_vegetables', brand: 'Local', name: 'Onion', unit: '500 g', emoji: '🧅', basePrice: 22),
+  Product(id: 'local_onion_1kg', familyId: 'local_onion', categoryId: 'fresh_vegetables', brand: 'Local', name: 'Onion', unit: '1 kg', emoji: '🧅', basePrice: 40),
+  Product(id: 'local_potato_500g', familyId: 'local_potato', categoryId: 'fresh_vegetables', brand: 'Local', name: 'Potato', unit: '500 g', emoji: '🥔', basePrice: 20),
+  Product(id: 'local_potato_1kg', familyId: 'local_potato', categoryId: 'fresh_vegetables', brand: 'Local', name: 'Potato', unit: '1 kg', emoji: '🥔', basePrice: 35),
+  Product(id: 'local_spinach_250g', familyId: 'local_spinach', categoryId: 'fresh_vegetables', brand: 'Local', name: 'Spinach (Palak)', unit: '250 g', emoji: '🥬', basePrice: 18),
+  Product(id: 'local_capsicum_250g', familyId: 'local_capsicum', categoryId: 'fresh_vegetables', brand: 'Local', name: 'Capsicum', unit: '250 g', emoji: '🫑', basePrice: 30),
+  Product(id: 'local_capsicum_500g', familyId: 'local_capsicum', categoryId: 'fresh_vegetables', brand: 'Local', name: 'Capsicum', unit: '500 g', emoji: '🫑', basePrice: 55),
+  Product(id: 'local_carrot_500g', familyId: 'local_carrot', categoryId: 'fresh_vegetables', brand: 'Local', name: 'Carrot', unit: '500 g', emoji: '🥕', basePrice: 28),
 
-  // Health & Personal Care
-  Product(id: 'dettol_handwash', categoryId: 'health_personal_care', brand: 'Dettol', name: 'Hand Wash', unit: '250 ml', emoji: '🧼', basePrice: 99),
-  Product(id: 'colgate_toothpaste', categoryId: 'health_personal_care', brand: 'Colgate', name: 'Toothpaste', unit: '150 g', emoji: '🪥', basePrice: 60),
-  Product(id: 'sensodyne_toothpaste', categoryId: 'health_personal_care', brand: 'Sensodyne', name: 'Toothpaste', unit: '150 g', emoji: '🪥', basePrice: 135),
-  Product(id: 'himalaya_face_wash', categoryId: 'health_personal_care', brand: 'Himalaya', name: 'Face Wash', unit: '150 ml', emoji: '🧴', basePrice: 165),
-  Product(id: 'nivea_body_lotion', categoryId: 'health_personal_care', brand: 'Nivea', name: 'Body Lotion', unit: '400 ml', emoji: '🧴', basePrice: 349),
+  // Fresh Fruits
+  Product(id: 'local_banana_6pc', familyId: 'local_banana', categoryId: 'fresh_fruits', brand: 'Local', name: 'Banana', unit: '6 pcs', emoji: '🍌', basePrice: 40),
+  Product(id: 'local_banana_12pc', familyId: 'local_banana', categoryId: 'fresh_fruits', brand: 'Local', name: 'Banana', unit: '12 pcs', emoji: '🍌', basePrice: 75),
+  Product(id: 'shimla_apple_4pc', familyId: 'shimla_apple', categoryId: 'fresh_fruits', brand: 'Shimla', name: 'Apple', unit: '4 pcs', emoji: '🍎', basePrice: 90),
+  Product(id: 'shimla_apple_1kg', familyId: 'shimla_apple', categoryId: 'fresh_fruits', brand: 'Shimla', name: 'Apple', unit: '1 kg', emoji: '🍎', basePrice: 160),
+  Product(id: 'local_mango_1kg', familyId: 'local_mango', categoryId: 'fresh_fruits', brand: 'Local', name: 'Mango', unit: '1 kg', emoji: '🥭', basePrice: 120),
+  Product(id: 'local_watermelon_1pc', familyId: 'local_watermelon', categoryId: 'fresh_fruits', brand: 'Local', name: 'Watermelon', unit: '1 pc', emoji: '🍉', basePrice: 85),
+  Product(id: 'nagpur_orange_1kg', familyId: 'nagpur_orange', categoryId: 'fresh_fruits', brand: 'Nagpur', name: 'Orange', unit: '1 kg', emoji: '🍊', basePrice: 95),
+  Product(id: 'local_grapes_500g', familyId: 'local_grapes', categoryId: 'fresh_fruits', brand: 'Local', name: 'Grapes', unit: '500 g', emoji: '🍇', basePrice: 60),
 
-  // Home Improvement
-  Product(id: 'philips_led_bulb', categoryId: 'home_improvement', brand: 'Philips', name: 'LED Bulb 9W', unit: '1 pc', emoji: '💡', basePrice: 149),
-  Product(id: 'wipro_led_bulb', categoryId: 'home_improvement', brand: 'Wipro', name: 'LED Bulb 9W', unit: '1 pc', emoji: '💡', basePrice: 119),
-  Product(id: 'bosch_drill', categoryId: 'home_improvement', brand: 'Bosch', name: 'Cordless Drill', unit: '1 pc', emoji: '🛠️', basePrice: 4499),
-  Product(id: 'stanley_toolkit', categoryId: 'home_improvement', brand: 'Stanley', name: 'Tool Kit 42 pcs', unit: '1 set', emoji: '🧰', basePrice: 2799),
-  Product(id: 'asian_paints_wall_paint', categoryId: 'home_improvement', brand: 'Asian Paints', name: 'Wall Paint', unit: '1 L', emoji: '🎨', basePrice: 425),
+  // Dairy, Bread & Eggs
+  Product(id: 'amul_gold_milk_500ml', familyId: 'amul_gold_milk', categoryId: 'dairy_bread_eggs', brand: 'Amul', name: 'Gold Full Cream Milk', unit: '500 ml', emoji: '🥛', basePrice: 34),
+  Product(id: 'amul_gold_milk_1l', familyId: 'amul_gold_milk', categoryId: 'dairy_bread_eggs', brand: 'Amul', name: 'Gold Full Cream Milk', unit: '1 l', emoji: '🥛', basePrice: 66),
+  Product(id: 'mother_dairy_milk_500ml', familyId: 'mother_dairy_milk', categoryId: 'dairy_bread_eggs', brand: 'Mother Dairy', name: 'Toned Milk', unit: '500 ml', emoji: '🥛', basePrice: 28),
+  Product(id: 'mother_dairy_milk_1l', familyId: 'mother_dairy_milk', categoryId: 'dairy_bread_eggs', brand: 'Mother Dairy', name: 'Toned Milk', unit: '1 l', emoji: '🥛', basePrice: 54),
+  Product(id: 'amul_butter_100g', familyId: 'amul_butter', categoryId: 'dairy_bread_eggs', brand: 'Amul', name: 'Butter', unit: '100 g', emoji: '🧈', basePrice: 58),
+  Product(id: 'amul_butter_500g', familyId: 'amul_butter', categoryId: 'dairy_bread_eggs', brand: 'Amul', name: 'Butter', unit: '500 g', emoji: '🧈', basePrice: 275),
+  Product(id: 'britannia_bread_400g', familyId: 'britannia_bread', categoryId: 'dairy_bread_eggs', brand: 'Britannia', name: 'Bread', unit: '400 g', emoji: '🍞', basePrice: 45),
+  Product(id: 'amul_cheese_slices_200g', familyId: 'amul_cheese_slices', categoryId: 'dairy_bread_eggs', brand: 'Amul', name: 'Cheese Slices', unit: '200 g', emoji: '🧀', basePrice: 125),
+  Product(id: 'farm_eggs_6pc', familyId: 'farm_eggs', categoryId: 'dairy_bread_eggs', brand: 'Farm Fresh', name: 'Eggs', unit: '6 pcs', emoji: '🥚', basePrice: 48),
+  Product(id: 'farm_eggs_12pc', familyId: 'farm_eggs', categoryId: 'dairy_bread_eggs', brand: 'Farm Fresh', name: 'Eggs', unit: '12 pcs', emoji: '🥚', basePrice: 90),
+  Product(id: 'milky_mist_paneer_200g', familyId: 'milky_mist_paneer', categoryId: 'dairy_bread_eggs', brand: 'Milky Mist', name: 'Paneer', unit: '200 g', emoji: '🧀', basePrice: 85),
+  Product(id: 'milky_mist_paneer_400g', familyId: 'milky_mist_paneer', categoryId: 'dairy_bread_eggs', brand: 'Milky Mist', name: 'Paneer', unit: '400 g', emoji: '🧀', basePrice: 165),
 
-  // Computers & Accessories
-  Product(id: 'logitech_mouse', categoryId: 'computers_accessories', brand: 'Logitech', name: 'Wireless Mouse', unit: '1 pc', emoji: '🖱️', basePrice: 995),
-  Product(id: 'hp_mouse', categoryId: 'computers_accessories', brand: 'HP', name: 'Wireless Mouse', unit: '1 pc', emoji: '🖱️', basePrice: 649),
-  Product(id: 'dell_keyboard', categoryId: 'computers_accessories', brand: 'Dell', name: 'Wired Keyboard', unit: '1 pc', emoji: '⌨️', basePrice: 799),
-  Product(id: 'sandisk_ssd', categoryId: 'computers_accessories', brand: 'SanDisk', name: 'Portable SSD 1 TB', unit: '1 pc', emoji: '💾', basePrice: 6499),
-  Product(id: 'tplink_router', categoryId: 'computers_accessories', brand: 'TP-Link', name: 'Wi-Fi Router', unit: '1 pc', emoji: '📡', basePrice: 1899),
+  // Rice, Atta & Dal
+  Product(id: 'aashirvaad_atta_5kg', familyId: 'aashirvaad_atta', categoryId: 'rice_atta_dal', brand: 'Aashirvaad', name: 'Whole Wheat Atta', unit: '5 kg', emoji: '🌾', basePrice: 245),
+  Product(id: 'aashirvaad_atta_10kg', familyId: 'aashirvaad_atta', categoryId: 'rice_atta_dal', brand: 'Aashirvaad', name: 'Whole Wheat Atta', unit: '10 kg', emoji: '🌾', basePrice: 480),
+  Product(id: 'india_gate_basmati_1kg', familyId: 'india_gate_basmati', categoryId: 'rice_atta_dal', brand: 'India Gate', name: 'Basmati Rice', unit: '1 kg', emoji: '🍚', basePrice: 145),
+  Product(id: 'india_gate_basmati_5kg', familyId: 'india_gate_basmati', categoryId: 'rice_atta_dal', brand: 'India Gate', name: 'Basmati Rice', unit: '5 kg', emoji: '🍚', basePrice: 680),
+  Product(id: 'tata_sampann_toor_dal_500g', familyId: 'tata_sampann_toor_dal', categoryId: 'rice_atta_dal', brand: 'Tata Sampann', name: 'Toor Dal', unit: '500 g', emoji: '🫘', basePrice: 130),
+  Product(id: 'tata_sampann_toor_dal_1kg', familyId: 'tata_sampann_toor_dal', categoryId: 'rice_atta_dal', brand: 'Tata Sampann', name: 'Toor Dal', unit: '1 kg', emoji: '🫘', basePrice: 255),
+  Product(id: 'tata_sampann_chana_dal_500g', familyId: 'tata_sampann_chana_dal', categoryId: 'rice_atta_dal', brand: 'Tata Sampann', name: 'Chana Dal', unit: '500 g', emoji: '🫘', basePrice: 95),
+  Product(id: 'tata_sampann_chana_dal_1kg', familyId: 'tata_sampann_chana_dal', categoryId: 'rice_atta_dal', brand: 'Tata Sampann', name: 'Chana Dal', unit: '1 kg', emoji: '🫘', basePrice: 185),
+  Product(id: 'fortune_sona_masoori_5kg', familyId: 'fortune_sona_masoori', categoryId: 'rice_atta_dal', brand: 'Fortune', name: 'Sona Masoori Rice', unit: '5 kg', emoji: '🍚', basePrice: 340),
+  Product(id: 'tata_sampann_moong_dal_500g', familyId: 'tata_sampann_moong_dal', categoryId: 'rice_atta_dal', brand: 'Tata Sampann', name: 'Moong Dal', unit: '500 g', emoji: '🫘', basePrice: 110),
+  Product(id: 'tata_sampann_moong_dal_1kg', familyId: 'tata_sampann_moong_dal', categoryId: 'rice_atta_dal', brand: 'Tata Sampann', name: 'Moong Dal', unit: '1 kg', emoji: '🫘', basePrice: 215),
 
-  // Shoes
-  Product(id: 'nike_running_shoes', categoryId: 'shoes', brand: 'Nike', name: 'Running Shoes', unit: '1 pair', emoji: '👟', basePrice: 4995),
-  Product(id: 'adidas_running_shoes', categoryId: 'shoes', brand: 'Adidas', name: 'Running Shoes', unit: '1 pair', emoji: '👟', basePrice: 4599),
-  Product(id: 'puma_sneakers', categoryId: 'shoes', brand: 'Puma', name: 'Sneakers', unit: '1 pair', emoji: '👟', basePrice: 3299),
-  Product(id: 'bata_formal_shoes', categoryId: 'shoes', brand: 'Bata', name: 'Formal Shoes', unit: '1 pair', emoji: '👞', basePrice: 1999),
+  // Oils, Ghee & Masala
+  Product(id: 'fortune_sunflower_oil_1l', familyId: 'fortune_sunflower_oil', categoryId: 'oils_ghee_masala', brand: 'Fortune', name: 'Sunflower Oil', unit: '1 l', emoji: '🛢️', basePrice: 139),
+  Product(id: 'fortune_sunflower_oil_5l', familyId: 'fortune_sunflower_oil', categoryId: 'oils_ghee_masala', brand: 'Fortune', name: 'Sunflower Oil', unit: '5 l', emoji: '🛢️', basePrice: 650),
+  Product(id: 'saffola_gold_oil_1l', familyId: 'saffola_gold_oil', categoryId: 'oils_ghee_masala', brand: 'Saffola', name: 'Gold Oil', unit: '1 l', emoji: '🛢️', basePrice: 165),
+  Product(id: 'amul_ghee_500ml', familyId: 'amul_ghee', categoryId: 'oils_ghee_masala', brand: 'Amul', name: 'Pure Ghee', unit: '500 ml', emoji: '🧈', basePrice: 320),
+  Product(id: 'amul_ghee_1l', familyId: 'amul_ghee', categoryId: 'oils_ghee_masala', brand: 'Amul', name: 'Pure Ghee', unit: '1 l', emoji: '🧈', basePrice: 610),
+  Product(id: 'tata_salt_1kg', familyId: 'tata_salt', categoryId: 'oils_ghee_masala', brand: 'Tata', name: 'Iodised Salt', unit: '1 kg', emoji: '🧂', basePrice: 28),
+  Product(id: 'everest_turmeric_200g', familyId: 'everest_turmeric', categoryId: 'oils_ghee_masala', brand: 'Everest', name: 'Turmeric Powder', unit: '200 g', emoji: '🌿', basePrice: 55),
+  Product(id: 'mdh_garam_masala_100g', familyId: 'mdh_garam_masala', categoryId: 'oils_ghee_masala', brand: 'MDH', name: 'Garam Masala', unit: '100 g', emoji: '🍛', basePrice: 95),
+  Product(id: 'mdh_red_chilli_100g', familyId: 'mdh_red_chilli', categoryId: 'oils_ghee_masala', brand: 'MDH', name: 'Red Chilli Powder', unit: '100 g', emoji: '🌶️', basePrice: 65),
 
-  // Sports, Fitness & Outdoors
-  Product(id: 'yonex_racquet', categoryId: 'sports_fitness_outdoors', brand: 'Yonex', name: 'Badminton Racquet', unit: '1 pc', emoji: '🏸', basePrice: 1850),
-  Product(id: 'cosco_football', categoryId: 'sports_fitness_outdoors', brand: 'Cosco', name: 'Football', unit: '1 pc', emoji: '⚽', basePrice: 899),
-  Product(id: 'boldfit_yoga_mat', categoryId: 'sports_fitness_outdoors', brand: 'Boldfit', name: 'Yoga Mat', unit: '6 mm', emoji: '🧘', basePrice: 799),
-  Product(id: 'domyos_dumbbells', categoryId: 'sports_fitness_outdoors', brand: 'Domyos', name: 'Dumbbell Set', unit: '10 kg', emoji: '🏋️', basePrice: 1499),
+  // Snacks & Munchies
+  Product(id: 'lays_classic_52g', familyId: 'lays_classic', categoryId: 'snacks_munchies', brand: "Lay's", name: 'Classic Salted', unit: '52 g', emoji: '🍟', basePrice: 20),
+  Product(id: 'lays_classic_90g', familyId: 'lays_classic', categoryId: 'snacks_munchies', brand: "Lay's", name: 'Classic Salted', unit: '90 g', emoji: '🍟', basePrice: 40),
+  Product(id: 'kurkure_masala_munch_55g', familyId: 'kurkure_masala_munch', categoryId: 'snacks_munchies', brand: 'Kurkure', name: 'Masala Munch', unit: '55 g', emoji: '🌽', basePrice: 20),
+  Product(id: 'kurkure_masala_munch_90g', familyId: 'kurkure_masala_munch', categoryId: 'snacks_munchies', brand: 'Kurkure', name: 'Masala Munch', unit: '90 g', emoji: '🌽', basePrice: 35),
+  Product(id: 'haldiram_aloo_bhujia_200g', familyId: 'haldiram_aloo_bhujia', categoryId: 'snacks_munchies', brand: "Haldiram's", name: 'Aloo Bhujia', unit: '200 g', emoji: '🥔', basePrice: 65),
+  Product(id: 'haldiram_aloo_bhujia_400g', familyId: 'haldiram_aloo_bhujia', categoryId: 'snacks_munchies', brand: "Haldiram's", name: 'Aloo Bhujia', unit: '400 g', emoji: '🥔', basePrice: 120),
+  Product(id: 'bingo_mad_angles_72g', familyId: 'bingo_mad_angles', categoryId: 'snacks_munchies', brand: 'Bingo', name: 'Mad Angles', unit: '72 g', emoji: '🥨', basePrice: 25),
+  Product(id: 'haldiram_moong_dal_200g', familyId: 'haldiram_moong_dal_namkeen', categoryId: 'snacks_munchies', brand: "Haldiram's", name: 'Moong Dal Namkeen', unit: '200 g', emoji: '🥜', basePrice: 60),
+  Product(id: 'haldiram_moong_dal_400g', familyId: 'haldiram_moong_dal_namkeen', categoryId: 'snacks_munchies', brand: "Haldiram's", name: 'Moong Dal Namkeen', unit: '400 g', emoji: '🥜', basePrice: 115),
 
-  // Home & Kitchen
-  Product(id: 'prestige_cooker', categoryId: 'home_kitchen', brand: 'Prestige', name: 'Pressure Cooker 5 L', unit: '1 pc', emoji: '🍲', basePrice: 2195),
-  Product(id: 'hawkins_cooker', categoryId: 'home_kitchen', brand: 'Hawkins', name: 'Pressure Cooker 5 L', unit: '1 pc', emoji: '🍲', basePrice: 1985),
-  Product(id: 'philips_mixer', categoryId: 'home_kitchen', brand: 'Philips', name: 'Mixer Grinder', unit: '750 W', emoji: '🥣', basePrice: 3995),
-  Product(id: 'milton_bottle', categoryId: 'home_kitchen', brand: 'Milton', name: 'Thermosteel Bottle', unit: '1 L', emoji: '🍶', basePrice: 745),
-  Product(id: 'borosil_glass_set', categoryId: 'home_kitchen', brand: 'Borosil', name: 'Glass Set', unit: '6 pcs', emoji: '🥃', basePrice: 549),
+  // Sweets, Chocolates & Ice Cream
+  Product(id: 'cadbury_dairy_milk_55g', familyId: 'cadbury_dairy_milk', categoryId: 'sweets_chocolates_icecream', brand: 'Cadbury', name: 'Dairy Milk', unit: '55 g', emoji: '🍫', basePrice: 60),
+  Product(id: 'cadbury_dairy_milk_110g', familyId: 'cadbury_dairy_milk', categoryId: 'sweets_chocolates_icecream', brand: 'Cadbury', name: 'Dairy Milk', unit: '110 g', emoji: '🍫', basePrice: 110),
+  Product(id: 'amul_choc_icecream_500ml', familyId: 'amul_choc_icecream', categoryId: 'sweets_chocolates_icecream', brand: 'Amul', name: 'Chocolate Ice Cream', unit: '500 ml', emoji: '🍨', basePrice: 130),
+  Product(id: 'amul_choc_icecream_1l', familyId: 'amul_choc_icecream', categoryId: 'sweets_chocolates_icecream', brand: 'Amul', name: 'Chocolate Ice Cream', unit: '1 l', emoji: '🍨', basePrice: 230),
+  Product(id: 'kwality_cornetto_4pc', familyId: 'kwality_cornetto', categoryId: 'sweets_chocolates_icecream', brand: 'Kwality Walls', name: 'Cornetto', unit: '4 pcs', emoji: '🍦', basePrice: 180),
+  Product(id: 'haldiram_soan_papdi_250g', familyId: 'haldiram_soan_papdi', categoryId: 'sweets_chocolates_icecream', brand: "Haldiram's", name: 'Soan Papdi', unit: '250 g', emoji: '🍬', basePrice: 95),
+  Product(id: 'ferrero_rocher_4pc', familyId: 'ferrero_rocher', categoryId: 'sweets_chocolates_icecream', brand: 'Ferrero Rocher', name: 'Chocolate', unit: '4 pcs', emoji: '🍫', basePrice: 245),
 
-  // Grocery & Gourmet Food
-  Product(id: 'tata_salt', categoryId: 'grocery_gourmet', brand: 'Tata', name: 'Iodised Salt', unit: '1 kg', emoji: '🧂', basePrice: 28),
-  Product(id: 'aashirvaad_atta', categoryId: 'grocery_gourmet', brand: 'Aashirvaad', name: 'Whole Wheat Atta', unit: '5 kg', emoji: '🌾', basePrice: 245),
-  Product(id: 'fortune_oil', categoryId: 'grocery_gourmet', brand: 'Fortune', name: 'Sunflower Oil', unit: '1 L', emoji: '🛢️', basePrice: 139),
-  Product(id: 'amul_butter', categoryId: 'grocery_gourmet', brand: 'Amul', name: 'Butter', unit: '500 g', emoji: '🧈', basePrice: 275),
-  Product(id: 'daawat_basmati', categoryId: 'grocery_gourmet', brand: 'Daawat', name: 'Basmati Rice', unit: '1 kg', emoji: '🍚', basePrice: 189),
-  Product(id: 'india_gate_basmati', categoryId: 'grocery_gourmet', brand: 'India Gate', name: 'Basmati Rice', unit: '1 kg', emoji: '🍚', basePrice: 210),
+  // Tea, Coffee & Beverages
+  Product(id: 'tata_tea_gold_250g', familyId: 'tata_tea_gold', categoryId: 'tea_coffee_beverages', brand: 'Tata', name: 'Tea Gold', unit: '250 g', emoji: '🍵', basePrice: 140),
+  Product(id: 'tata_tea_gold_1kg', familyId: 'tata_tea_gold', categoryId: 'tea_coffee_beverages', brand: 'Tata', name: 'Tea Gold', unit: '1 kg', emoji: '🍵', basePrice: 520),
+  Product(id: 'nescafe_classic_50g', familyId: 'nescafe_classic', categoryId: 'tea_coffee_beverages', brand: 'Nescafe', name: 'Classic Coffee', unit: '50 g', emoji: '☕', basePrice: 165),
+  Product(id: 'nescafe_classic_100g', familyId: 'nescafe_classic', categoryId: 'tea_coffee_beverages', brand: 'Nescafe', name: 'Classic Coffee', unit: '100 g', emoji: '☕', basePrice: 320),
+  Product(id: 'real_mixed_fruit_juice_1l', familyId: 'real_mixed_fruit_juice', categoryId: 'tea_coffee_beverages', brand: 'Real', name: 'Mixed Fruit Juice', unit: '1 l', emoji: '🧃', basePrice: 110),
+  Product(id: 'coca_cola_750ml', familyId: 'coca_cola', categoryId: 'tea_coffee_beverages', brand: 'Coca-Cola', name: 'Soft Drink', unit: '750 ml', emoji: '🥤', basePrice: 40),
+  Product(id: 'coca_cola_1_25l', familyId: 'coca_cola', categoryId: 'tea_coffee_beverages', brand: 'Coca-Cola', name: 'Soft Drink', unit: '1.25 l', emoji: '🥤', basePrice: 60),
+  Product(id: 'bisleri_water_1l', familyId: 'bisleri_water', categoryId: 'tea_coffee_beverages', brand: 'Bisleri', name: 'Packaged Drinking Water', unit: '1 l', emoji: '💧', basePrice: 20),
+  Product(id: 'red_bull_250ml', familyId: 'red_bull', categoryId: 'tea_coffee_beverages', brand: 'Red Bull', name: 'Energy Drink', unit: '250 ml', emoji: '⚡', basePrice: 125),
 
-  // Clothing & Accessories
-  Product(id: 'levis_jeans', categoryId: 'clothing_accessories', brand: "Levi's", name: 'Slim Fit Jeans', unit: '1 pc', emoji: '👖', basePrice: 2999),
-  Product(id: 'allen_solly_shirt', categoryId: 'clothing_accessories', brand: 'Allen Solly', name: 'Casual Shirt', unit: '1 pc', emoji: '👔', basePrice: 1499),
-  Product(id: 'jockey_tshirt', categoryId: 'clothing_accessories', brand: 'Jockey', name: 'Cotton T-Shirt', unit: '1 pc', emoji: '👕', basePrice: 649),
-  Product(id: 'wildcraft_cap', categoryId: 'clothing_accessories', brand: 'Wildcraft', name: 'Baseball Cap', unit: '1 pc', emoji: '🧢', basePrice: 499),
+  // Biscuits & Instant Food
+  Product(id: 'parle_g_100g', familyId: 'parle_g', categoryId: 'biscuits_instant_food', brand: 'Parle-G', name: 'Glucose Biscuits', unit: '100 g', emoji: '🍪', basePrice: 10),
+  Product(id: 'parle_g_250g', familyId: 'parle_g', categoryId: 'biscuits_instant_food', brand: 'Parle-G', name: 'Glucose Biscuits', unit: '250 g', emoji: '🍪', basePrice: 40),
+  Product(id: 'britannia_good_day_100g', familyId: 'britannia_good_day', categoryId: 'biscuits_instant_food', brand: 'Britannia', name: 'Good Day Cookies', unit: '100 g', emoji: '🍪', basePrice: 30),
+  Product(id: 'britannia_good_day_250g', familyId: 'britannia_good_day', categoryId: 'biscuits_instant_food', brand: 'Britannia', name: 'Good Day Cookies', unit: '250 g', emoji: '🍪', basePrice: 70),
+  Product(id: 'maggi_noodles_70g', familyId: 'maggi_noodles', categoryId: 'biscuits_instant_food', brand: 'Maggi', name: '2-Minute Noodles', unit: '70 g', emoji: '🍜', basePrice: 14),
+  Product(id: 'maggi_noodles_4pack', familyId: 'maggi_noodles', categoryId: 'biscuits_instant_food', brand: 'Maggi', name: '2-Minute Noodles', unit: 'pack of 4', emoji: '🍜', basePrice: 56),
+  Product(id: 'knorr_soup_52g', familyId: 'knorr_soup', categoryId: 'biscuits_instant_food', brand: 'Knorr', name: 'Instant Soup', unit: '52 g', emoji: '🥣', basePrice: 45),
+  Product(id: 'yippee_noodles_70g', familyId: 'yippee_noodles', categoryId: 'biscuits_instant_food', brand: 'Yippee', name: 'Magic Masala Noodles', unit: '70 g', emoji: '🍜', basePrice: 15),
+  Product(id: 'yippee_noodles_4pack', familyId: 'yippee_noodles', categoryId: 'biscuits_instant_food', brand: 'Yippee', name: 'Magic Masala Noodles', unit: 'pack of 4', emoji: '🍜', basePrice: 58),
 
-  // Beauty
-  Product(id: 'lakme_lipstick', categoryId: 'beauty', brand: 'Lakmé', name: 'Matte Lipstick', unit: '1 pc', emoji: '💄', basePrice: 399),
-  Product(id: 'maybelline_lipstick', categoryId: 'beauty', brand: 'Maybelline', name: 'Matte Lipstick', unit: '1 pc', emoji: '💄', basePrice: 449),
-  Product(id: 'loreal_shampoo', categoryId: 'beauty', brand: "L'Oréal", name: 'Shampoo', unit: '340 ml', emoji: '🧴', basePrice: 349),
-  Product(id: 'plum_serum', categoryId: 'beauty', brand: 'Plum', name: 'Vitamin C Serum', unit: '30 ml', emoji: '✨', basePrice: 599),
+  // Household & Cleaning
+  Product(id: 'surf_excel_matic_1l', familyId: 'surf_excel_matic', categoryId: 'household_cleaning', brand: 'Surf Excel', name: 'Matic Liquid Detergent', unit: '1 l', emoji: '🧴', basePrice: 220),
+  Product(id: 'surf_excel_matic_2l', familyId: 'surf_excel_matic', categoryId: 'household_cleaning', brand: 'Surf Excel', name: 'Matic Liquid Detergent', unit: '2 l', emoji: '🧴', basePrice: 420),
+  Product(id: 'vim_dishwash_gel_500ml', familyId: 'vim_dishwash_gel', categoryId: 'household_cleaning', brand: 'Vim', name: 'Dishwash Gel', unit: '500 ml', emoji: '🧽', basePrice: 105),
+  Product(id: 'vim_dishwash_gel_750ml', familyId: 'vim_dishwash_gel', categoryId: 'household_cleaning', brand: 'Vim', name: 'Dishwash Gel', unit: '750 ml', emoji: '🧽', basePrice: 155),
+  Product(id: 'harpic_toilet_cleaner_500ml', familyId: 'harpic_toilet_cleaner', categoryId: 'household_cleaning', brand: 'Harpic', name: 'Toilet Cleaner', unit: '500 ml', emoji: '🚽', basePrice: 99),
+  Product(id: 'harpic_toilet_cleaner_1l', familyId: 'harpic_toilet_cleaner', categoryId: 'household_cleaning', brand: 'Harpic', name: 'Toilet Cleaner', unit: '1 l', emoji: '🚽', basePrice: 180),
+  Product(id: 'good_knight_repellent_1pc', familyId: 'good_knight_repellent', categoryId: 'household_cleaning', brand: 'Good Knight', name: 'Mosquito Repellent Refill', unit: '1 pc', emoji: '🦟', basePrice: 65),
+  Product(id: 'lizol_floor_cleaner_500ml', familyId: 'lizol_floor_cleaner', categoryId: 'household_cleaning', brand: 'Lizol', name: 'Floor Cleaner', unit: '500 ml', emoji: '🪣', basePrice: 95),
+  Product(id: 'lizol_floor_cleaner_975ml', familyId: 'lizol_floor_cleaner', categoryId: 'household_cleaning', brand: 'Lizol', name: 'Floor Cleaner', unit: '975 ml', emoji: '🪣', basePrice: 175),
 
-  // Watches
-  Product(id: 'titan_analog_watch', categoryId: 'watches', brand: 'Titan', name: 'Analog Watch', unit: '1 pc', emoji: '⌚', basePrice: 3495),
-  Product(id: 'casio_gshock', categoryId: 'watches', brand: 'Casio', name: 'G-Shock', unit: '1 pc', emoji: '⌚', basePrice: 7995),
-  Product(id: 'noise_smartwatch', categoryId: 'watches', brand: 'Noise', name: 'Smartwatch', unit: '1 pc', emoji: '⌚', basePrice: 2499),
-  Product(id: 'boat_smartwatch', categoryId: 'watches', brand: 'boAt', name: 'Smartwatch', unit: '1 pc', emoji: '⌚', basePrice: 1799),
+  // Personal Care
+  Product(id: 'colgate_strong_teeth_150g', familyId: 'colgate_strong_teeth', categoryId: 'personal_care', brand: 'Colgate', name: 'Strong Teeth Toothpaste', unit: '150 g', emoji: '🪥', basePrice: 60),
+  Product(id: 'colgate_strong_teeth_200g', familyId: 'colgate_strong_teeth', categoryId: 'personal_care', brand: 'Colgate', name: 'Strong Teeth Toothpaste', unit: '200 g', emoji: '🪥', basePrice: 85),
+  Product(id: 'dove_soap_100g', familyId: 'dove_soap', categoryId: 'personal_care', brand: 'Dove', name: 'Beauty Bar', unit: '100 g', emoji: '🧼', basePrice: 55),
+  Product(id: 'dove_soap_4pack', familyId: 'dove_soap', categoryId: 'personal_care', brand: 'Dove', name: 'Beauty Bar', unit: 'pack of 4', emoji: '🧼', basePrice: 210),
+  Product(id: 'head_shoulders_shampoo_180ml', familyId: 'head_shoulders_shampoo', categoryId: 'personal_care', brand: 'Head & Shoulders', name: 'Anti-Dandruff Shampoo', unit: '180 ml', emoji: '🧴', basePrice: 175),
+  Product(id: 'head_shoulders_shampoo_340ml', familyId: 'head_shoulders_shampoo', categoryId: 'personal_care', brand: 'Head & Shoulders', name: 'Anti-Dandruff Shampoo', unit: '340 ml', emoji: '🧴', basePrice: 320),
+  Product(id: 'dettol_handwash_250ml', familyId: 'dettol_handwash', categoryId: 'personal_care', brand: 'Dettol', name: 'Hand Wash', unit: '250 ml', emoji: '🫧', basePrice: 99),
+  Product(id: 'nivea_body_lotion_200ml', familyId: 'nivea_body_lotion', categoryId: 'personal_care', brand: 'Nivea', name: 'Body Lotion', unit: '200 ml', emoji: '🧴', basePrice: 199),
+  Product(id: 'nivea_body_lotion_400ml', familyId: 'nivea_body_lotion', categoryId: 'personal_care', brand: 'Nivea', name: 'Body Lotion', unit: '400 ml', emoji: '🧴', basePrice: 349),
 
-  // Car & Motorbike
-  Product(id: 'castrol_engine_oil', categoryId: 'car_motorbike', brand: 'Castrol', name: 'Engine Oil', unit: '1 L', emoji: '🛢️', basePrice: 449),
-  Product(id: 'studds_helmet', categoryId: 'car_motorbike', brand: 'Studds', name: 'Riding Helmet', unit: '1 pc', emoji: '⛑️', basePrice: 1249),
-  Product(id: 'vega_helmet', categoryId: 'car_motorbike', brand: 'Vega', name: 'Riding Helmet', unit: '1 pc', emoji: '⛑️', basePrice: 1399),
-  Product(id: 'bosch_wipers', categoryId: 'car_motorbike', brand: 'Bosch', name: 'Wiper Blades', unit: '1 pair', emoji: '🚗', basePrice: 649),
-  Product(id: '3m_car_shampoo', categoryId: 'car_motorbike', brand: '3M', name: 'Car Shampoo', unit: '500 ml', emoji: '🧽', basePrice: 375),
-
-  // Toys & Games
-  Product(id: 'lego_classic', categoryId: 'toys_games', brand: 'LEGO', name: 'Classic Brick Box', unit: '484 pcs', emoji: '🧱', basePrice: 2499),
-  Product(id: 'hotwheels_5pack', categoryId: 'toys_games', brand: 'Hot Wheels', name: 'Cars 5-Pack', unit: '5 pcs', emoji: '🏎️', basePrice: 549),
-  Product(id: 'funskool_monopoly', categoryId: 'toys_games', brand: 'Funskool', name: 'Monopoly', unit: '1 set', emoji: '🎲', basePrice: 799),
-  Product(id: 'nerf_blaster', categoryId: 'toys_games', brand: 'Nerf', name: 'Elite Blaster', unit: '1 pc', emoji: '🎯', basePrice: 1299),
-
-  // Musical Instruments
-  Product(id: 'yamaha_guitar', categoryId: 'musical_instruments', brand: 'Yamaha', name: 'Acoustic Guitar', unit: '1 pc', emoji: '🎸', basePrice: 9990),
-  Product(id: 'juarez_ukulele', categoryId: 'musical_instruments', brand: 'Juarez', name: 'Ukulele', unit: '1 pc', emoji: '🪕', basePrice: 1899),
-  Product(id: 'casio_keyboard', categoryId: 'musical_instruments', brand: 'Casio', name: 'Keyboard 61 Keys', unit: '1 pc', emoji: '🎹', basePrice: 8495),
-  Product(id: 'boya_mic', categoryId: 'musical_instruments', brand: 'Boya', name: 'Lapel Microphone', unit: '1 pc', emoji: '🎤', basePrice: 899),
-
-  // Jewellery
-  Product(id: 'giva_pendant', categoryId: 'jewellery', brand: 'GIVA', name: 'Silver Pendant', unit: '1 pc', emoji: '💎', basePrice: 1999),
-  Product(id: 'zaveri_necklace_set', categoryId: 'jewellery', brand: 'Zaveri Pearls', name: 'Necklace Set', unit: '1 set', emoji: '📿', basePrice: 1299),
-  Product(id: 'voylla_earrings', categoryId: 'jewellery', brand: 'Voylla', name: 'Earrings', unit: '1 pair', emoji: '💍', basePrice: 799),
-
-  // Office Products
-  Product(id: 'parker_pen', categoryId: 'office_products', brand: 'Parker', name: 'Ball Pen', unit: '1 pc', emoji: '🖊️', basePrice: 425),
-  Product(id: 'cello_gel_pens', categoryId: 'office_products', brand: 'Cello', name: 'Gel Pens', unit: '10 pcs', emoji: '🖊️', basePrice: 199),
-  Product(id: 'classmate_notebooks', categoryId: 'office_products', brand: 'Classmate', name: 'Notebooks', unit: '6 pcs', emoji: '📓', basePrice: 240),
-  Product(id: 'casio_calculator', categoryId: 'office_products', brand: 'Casio', name: 'Scientific Calculator', unit: '1 pc', emoji: '🧮', basePrice: 1095),
-  Product(id: 'postit_notes', categoryId: 'office_products', brand: 'Post-it', name: 'Sticky Notes', unit: '5 pads', emoji: '🗒️', basePrice: 325),
-
-  // Kindle Store
-  Product(id: 'kindle_paperwhite', categoryId: 'kindle_store', brand: 'Amazon', name: 'Kindle Paperwhite', unit: '16 GB', emoji: '📖', basePrice: 14999),
-  Product(id: 'kindle_unlimited', categoryId: 'kindle_store', brand: 'Amazon', name: 'Kindle Unlimited', unit: '3 months', emoji: '📚', basePrice: 599),
-  Product(id: 'kindle_cover', categoryId: 'kindle_store', brand: 'Amazon', name: 'Kindle Fabric Cover', unit: '1 pc', emoji: '📕', basePrice: 1799),
-
-  // Outdoor Living
-  Product(id: 'quechua_tent', categoryId: 'outdoor_living', brand: 'Quechua', name: 'Camping Tent', unit: '2 person', emoji: '⛺', basePrice: 3999),
-  Product(id: 'coleman_chair', categoryId: 'outdoor_living', brand: 'Coleman', name: 'Folding Chair', unit: '1 pc', emoji: '🪑', basePrice: 1899),
-  Product(id: 'ugaoo_planters', categoryId: 'outdoor_living', brand: 'Ugaoo', name: 'Ceramic Planter Set', unit: '3 pcs', emoji: '🪴', basePrice: 699),
-  Product(id: 'havells_string_lights', categoryId: 'outdoor_living', brand: 'Havells', name: 'Solar String Lights', unit: '10 m', emoji: '✨', basePrice: 899),
-
-  // Video Games
-  Product(id: 'sony_dualsense', categoryId: 'video_games', brand: 'Sony', name: 'Game Controller', unit: '1 pc', emoji: '🎮', basePrice: 5990),
-  Product(id: 'xbox_controller', categoryId: 'video_games', brand: 'Microsoft', name: 'Game Controller', unit: '1 pc', emoji: '🎮', basePrice: 5490),
-  Product(id: 'nintendo_switch', categoryId: 'video_games', brand: 'Nintendo', name: 'Switch OLED', unit: '1 pc', emoji: '🕹️', basePrice: 31999),
-  Product(id: 'ea_fc_ps5', categoryId: 'video_games', brand: 'EA', name: 'FC 25 (PS5)', unit: '1 disc', emoji: '💿', basePrice: 3999),
-
-  // Pet Supplies
-  Product(id: 'pedigree_dog_food', categoryId: 'pet_supplies', brand: 'Pedigree', name: 'Dog Food', unit: '3 kg', emoji: '🐶', basePrice: 699),
-  Product(id: 'royal_canin_dog_food', categoryId: 'pet_supplies', brand: 'Royal Canin', name: 'Dog Food', unit: '3 kg', emoji: '🐶', basePrice: 2199),
-  Product(id: 'whiskas_cat_food', categoryId: 'pet_supplies', brand: 'Whiskas', name: 'Cat Food', unit: '1.2 kg', emoji: '🐱', basePrice: 399),
-  Product(id: 'huft_leash', categoryId: 'pet_supplies', brand: 'Heads Up For Tails', name: 'Dog Leash', unit: '1 pc', emoji: '🦮', basePrice: 549),
-
-  // Home Medical Supplies
-  Product(id: 'drtrust_bp_monitor', categoryId: 'home_medical', brand: 'Dr Trust', name: 'BP Monitor', unit: '1 pc', emoji: '🩺', basePrice: 1899),
-  Product(id: 'omron_bp_monitor', categoryId: 'home_medical', brand: 'Omron', name: 'BP Monitor', unit: '1 pc', emoji: '🩺', basePrice: 2499),
-  Product(id: 'accuchek_glucometer', categoryId: 'home_medical', brand: 'Accu-Chek', name: 'Glucometer', unit: '1 kit', emoji: '🩸', basePrice: 1249),
-  Product(id: 'bpl_oximeter', categoryId: 'home_medical', brand: 'BPL', name: 'Pulse Oximeter', unit: '1 pc', emoji: '📟', basePrice: 899),
-  Product(id: 'vicks_thermometer', categoryId: 'home_medical', brand: 'Vicks', name: 'Digital Thermometer', unit: '1 pc', emoji: '🌡️', basePrice: 299),
-
-  // Software
-  Product(id: 'ms365_personal', categoryId: 'software', brand: 'Microsoft', name: '365 Personal', unit: '1 year', emoji: '💻', basePrice: 4899),
-  Product(id: 'quickheal_security', categoryId: 'software', brand: 'Quick Heal', name: 'Total Security', unit: '1 year', emoji: '🛡️', basePrice: 1591),
-  Product(id: 'adobe_photoshop', categoryId: 'software', brand: 'Adobe', name: 'Photoshop CC', unit: '1 year', emoji: '🖌️', basePrice: 9467),
-
-  // Bags, Wallets & Luggage
-  Product(id: 'american_tourister_trolley', categoryId: 'bags_wallets_luggage', brand: 'American Tourister', name: 'Trolley 55 cm', unit: '1 pc', emoji: '🧳', basePrice: 4299),
-  Product(id: 'safari_trolley', categoryId: 'bags_wallets_luggage', brand: 'Safari', name: 'Trolley 55 cm', unit: '1 pc', emoji: '🧳', basePrice: 3499),
-  Product(id: 'wildcraft_backpack', categoryId: 'bags_wallets_luggage', brand: 'Wildcraft', name: 'Backpack 35 L', unit: '1 pc', emoji: '🎒', basePrice: 1799),
-  Product(id: 'titan_wallet', categoryId: 'bags_wallets_luggage', brand: 'Titan', name: 'Leather Wallet', unit: '1 pc', emoji: '👛', basePrice: 995),
+  // Baby, Pet & Home Essentials
+  Product(id: 'pampers_diapers_20pc', familyId: 'pampers_diapers', categoryId: 'baby_pet_home', brand: 'Pampers', name: 'Baby Diapers', unit: 'pack of 20', emoji: '🍼', basePrice: 349),
+  Product(id: 'pampers_diapers_44pc', familyId: 'pampers_diapers', categoryId: 'baby_pet_home', brand: 'Pampers', name: 'Baby Diapers', unit: 'pack of 44', emoji: '🍼', basePrice: 699),
+  Product(id: 'cerelac_baby_cereal_300g', familyId: 'cerelac_baby_cereal', categoryId: 'baby_pet_home', brand: 'Cerelac', name: 'Baby Cereal', unit: '300 g', emoji: '🥣', basePrice: 245),
+  Product(id: 'pedigree_dog_food_1kg', familyId: 'pedigree_dog_food', categoryId: 'baby_pet_home', brand: 'Pedigree', name: 'Adult Dog Food', unit: '1 kg', emoji: '🐶', basePrice: 220),
+  Product(id: 'pedigree_dog_food_3kg', familyId: 'pedigree_dog_food', categoryId: 'baby_pet_home', brand: 'Pedigree', name: 'Adult Dog Food', unit: '3 kg', emoji: '🐶', basePrice: 610),
+  Product(id: 'whiskas_cat_food_480g', familyId: 'whiskas_cat_food', categoryId: 'baby_pet_home', brand: 'Whiskas', name: 'Adult Cat Food', unit: '480 g', emoji: '🐱', basePrice: 210),
+  Product(id: 'johnsons_baby_powder_200g', familyId: 'johnsons_baby_powder', categoryId: 'baby_pet_home', brand: "Johnson's", name: 'Baby Powder', unit: '200 g', emoji: '👶', basePrice: 145),
 ];

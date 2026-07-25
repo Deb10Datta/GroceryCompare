@@ -1,5 +1,6 @@
 class Product {
   final String id;
+  final String familyId;
   final String categoryId;
   final String brand;
   final String name;
@@ -9,6 +10,7 @@ class Product {
 
   const Product({
     required this.id,
+    required this.familyId,
     required this.categoryId,
     required this.brand,
     required this.name,
